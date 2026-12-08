@@ -2,6 +2,9 @@
   "name": "JaneStreetLeaderboard",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": ">=22.12 <23"
+  },
   "dependencies": {
     "@ui-sdk/core": "^0.1.0-beta.13",
     "@ui-sdk/react": "^0.1.0-beta.13",
@@ -18,7 +21,9 @@
     "build": "npm run typecheck && vite build",
     "test": "jest",
     "test:api": "node --test tests/api/feedback.test.cjs",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "lint:ui-sdk": "node scripts/check-ui-sdk.cjs",
+    "check": "npm run lint:ui-sdk && npm run build && npm test -- --runInBand && npm run test:api"
   },
   "browserslist": {
     "production": [

@@ -4,6 +4,7 @@ import {
   ComboboxLabel, ComboboxList,
 } from '@ui-sdk/react/combobox';
 import { useShortcut } from '@ui-sdk/react/shortcuts';
+import { solverSearchKey } from '../../../utils/solverSearchKey';
 import { useSavedSolver } from '../hooks/useSavedSolver';
 import { Icon } from './shared';
 
@@ -19,9 +20,9 @@ export default function SolverSearch({ solvers, value, onChange, onSelect }) {
   const [open, setOpen] = useState(false);
   const saved = useSavedSolver();
   const index = useMemo(() => solvers.map((entry, i) => ({
-    name: entry.name, key: entry.name.toLocaleLowerCase(), rank: i + 1, change: entry.rankChange,
+    name: entry.name, key: solverSearchKey(entry.name), rank: i + 1, change: entry.rankChange,
   })), [solvers]);
-  const query = value.trim().toLocaleLowerCase();
+  const query = solverSearchKey(value.trim());
   const options = useMemo(() => {
     if (!query) return saved ? index.filter(item => item.name === saved) : [];
     const exact = [], starts = [], contains = [];

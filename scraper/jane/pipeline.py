@@ -573,12 +573,12 @@ def scrape_all(
 
         page_num += 1
 
-    # Also scrape the current puzzle for timestamps
     result = scrape_current_puzzle(session, timeout=timeout)
     if result:
         puzzle_id, fresh_solvers = result
+        current_month = _date_text_from_puzzle_id(puzzle_id)
         for i, p in enumerate(all_puzzles):
-            if not p.solution_url:
+            if current_month and p.date_text == current_month and not p.solution_url:
                 merged_ts = merge_solvers_with_timestamps(
                     fresh_solvers,
                     p.solver_timestamps or {},

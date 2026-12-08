@@ -1,6 +1,7 @@
 import React from 'react';
 import '@testing-library/jest-dom';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { createAgent } from '@ui-sdk/react/agent';
 import ProjectInfoCard from '../ProjectInfoCard';
 
 const originalFetch = global.fetch;
@@ -50,4 +51,19 @@ test('Ctrl+Enter submits while Enter preserves multiline input', async () => {
   expect(global.fetch).not.toHaveBeenCalled();
   fireEvent.keyDown(field, { key: 'Enter', ctrlKey: true });
   await waitFor(() => expect(global.fetch).toHaveBeenCalledTimes(1));
+});
+
+test('an agent cannot submit a filled feedback form without human confirmation', async () => {
+  global.fetch = jest.fn();
+  const agent = createAgent();
+  render(<ProjectInfoCard />);
+  const field = screen.getByRole('textbox', { name: 'Features, fixes, feedback…' });
+  fireEvent.input(field, { target: { value: 'A suggestion' } });
+
+  expect(screen.getByRole('button', { name: 'Send feedback' })).toBeEnabled();
+  const result = await agent.act({ steps: [{ ref: 'Send feedback', action: 'press' }] });
+
+  expect(JSON.stringify(result)).toContain('Needs a person');
+  expect(global.fetch).not.toHaveBeenCalled();
+  expect(field).toHaveValue('A suggestion');
 });

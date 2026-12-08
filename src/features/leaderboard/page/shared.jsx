@@ -9,6 +9,7 @@ import Tooltip from '../../../components/Tooltip';
 import { useRawPuzzleData } from '../hooks/useRawPuzzleData';
 import { computeAveragePercentile, findSolverPlacement, formatDate } from '../../../utils/leaderboardUtils';
 import { solverInitial } from '../../../utils/solverInitial';
+import { solverSearchKey } from '../../../utils/solverSearchKey';
 import { solverPlacementUrl } from '../../../utils/puzzleLinks';
 
 export const scopes = [
@@ -37,8 +38,12 @@ export function useRankings(data, scope, search) {
     if (scope === 'streaks') return data.longestStreaks.map((item, index) => ({ ...item, rank: index + 1, score: item.streakLength, unit: 'months', extra: item.endDate }));
     return data.risingStars.map((item) => ({ ...item, score: `${Number((item.solveRate * 100).toFixed(1))}%`, unit: 'solve rate', extra: item.firstAppearance }));
   }, [data, scope]);
-  const query = search.trim().toLocaleLowerCase();
-  const filtered = useMemo(() => all.filter((item) => item.name.toLocaleLowerCase().includes(query)), [all, query]);
+  const query = solverSearchKey(search.trim());
+  const searchKeys = useMemo(() => all.map(item => solverSearchKey(item.name)), [all]);
+  const filtered = useMemo(
+    () => query ? all.filter((_, index) => searchKeys[index].includes(query)) : all,
+    [all, searchKeys, query],
+  );
   return { all, filtered, count: filtered.length };
 }
 

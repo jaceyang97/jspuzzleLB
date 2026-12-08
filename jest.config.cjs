@@ -1,6 +1,7 @@
 module.exports = {
   roots: ['<rootDir>/src'],
   testEnvironment: 'jsdom',
+  cacheDirectory: '<rootDir>/.cache/jest',
   resetMocks: true,
   fakeTimers: { doNotFake: ['performance'] },
   setupFilesAfterEnv: ['<rootDir>/tests/browserSetup.cjs'],

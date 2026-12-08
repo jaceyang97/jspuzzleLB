@@ -1,5 +1,3 @@
-# Working with UI SDK
+# jspuzzleLB
 
-Before using UI SDK, follow the `ui-sdk` skill if it is installed and read `node_modules/@ui-sdk/react/docs/llms.txt` for the installed version.
-
-When building a new component, also search `node_modules/@ui-sdk/react/docs/core.md` by heading for the behaviors you need and read `node_modules/@ui-sdk/react/docs/rendering.md`.
+Keep published solver identities intact. Merge names only with evidence they belong to the same person.
