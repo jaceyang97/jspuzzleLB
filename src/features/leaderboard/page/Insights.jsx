@@ -1,6 +1,7 @@
-import React, { useEffect, useLayoutEffect, useRef } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import HelpTooltip from '../../../components/Tooltip';
 import { MONTH_CODES } from '../../../utils/leaderboardUtils';
+import populationGrid, { gridSpan, squareSize, step } from './populationGrid';
 import useInfiniteWindow from './useInfiniteWindow';
 
 export { default as TotalSolversCard } from './TotalSolversCard';
@@ -14,18 +15,44 @@ const groups = [
   { key: 'tenPlus', label: 'Masters', range: '10+ puzzles', color: 'var(--accent-primary)' },
 ];
 
+function PopulationGrid({ distribution }) {
+  const figure = useRef(null);
+  const [aspectRatio, setAspectRatio] = useState();
+  useLayoutEffect(() => {
+    const element = figure.current;
+    // Only the sidebar has a constrained height. In the dialog the SVG sets its own height.
+    if (!element.closest('.flow-rail')) return;
+    const measure = () => {
+      const { width, height } = element.getBoundingClientRect();
+      if (width && height) setAspectRatio(width / height);
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+
+  const { columns, rows, counts } = populationGrid(distribution, aspectRatio);
+  const cells = groups.flatMap(group => Array(counts[group.key]).fill(group));
+
+  return <figure ref={figure} className="selected-population" aria-label="Approximate distribution of solvers by puzzles solved">
+    <svg viewBox={`0 0 ${gridSpan(columns)} ${gridSpan(rows)}`} preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      {cells.map((group, index) => (
+        <rect key={index} data-group={group.key} x={index % columns * step} y={Math.floor(index / columns) * step}
+          width={squareSize} height={squareSize} rx=".35" fill={group.color}>
+          <title>{group.label}: {number(distribution[group.key])} solvers</title>
+        </rect>
+      ))}
+    </svg>
+  </figure>;
+}
+
 export function CommunityCard({ data, id = 'community-data' }) {
   const distribution = data.solverDistribution;
   const total = distribution ? groups.reduce((sum, group) => sum + distribution[group.key], 0) : 0;
-  const squareUnit = distribution?.tenPlus || distribution?.twoToNine || distribution?.onePuzzle || 1;
-  const allocations = total > 0 ? groups.map((group) => ({ ...group, cells: Math.round(distribution[group.key] / squareUnit) })) : [];
-  const cells = allocations.flatMap((group) => Array.from({ length: group.cells }, () => group));
-  const gridHeight = Math.ceil(cells.length / 12) * 10 - 2;
   return <section className="ladder-insight flow-card flow-community selected-sidebar-card" id={id} tabIndex={-1} aria-label="Solvers by puzzles solved">
     {total > 0 ? <>
-      <figure className="selected-population" aria-label={`Each square represents approximately ${number(squareUnit)} solvers`}>
-        <svg viewBox={`0 0 118 ${gridHeight}`} preserveAspectRatio="xMidYMid meet" aria-hidden="true">{cells.map((group, index) => <rect key={index} data-group={group.key} x={index % 12 * 10} y={Math.floor(index / 12) * 10} width="8" height="8" rx=".35" fill={group.color}><title>{group.label}: {number(distribution[group.key])} solvers</title></rect>)}</svg>
-      </figure>
+      <PopulationGrid distribution={distribution} />
       <ul className="selected-distribution-key" aria-label="Solver categories">{groups.map((group) => <li key={group.key}><span className="selected-distribution-swatch" style={{ background: group.color }} aria-hidden="true" /><span className="selected-distribution-label">{group.label}<span>{group.range}</span></span><span className="selected-distribution-count">{number(distribution[group.key])}</span></li>)}</ul>
     </> : <p className="flow-data-note">Solver distribution is unavailable.</p>}
   </section>;

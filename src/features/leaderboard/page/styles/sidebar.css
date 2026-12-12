@@ -2,12 +2,17 @@
 .central-flow .flow-community.selected-sidebar-card { display: grid; grid-template-rows: auto auto; gap: 12px; }
 .selected-population { min-width: 0; min-height: 0; margin: 0; }
 .selected-population > svg { display: block; width: 100%; height: auto; min-height: 0; }
-.selected-distribution-key { list-style: none; display: flex; flex-direction: column; gap: 4px; padding: 0; margin: 0; }
+.selected-distribution-key { container: distribution / inline-size; list-style: none; display: flex; flex-direction: column; gap: 4px; padding: 0; margin: 0; }
 .selected-distribution-key > li { display: grid; grid-template-columns: 7px minmax(0, 1fr) auto; align-items: center; gap: 8px; min-width: 0; min-height: 20px; }
 .selected-distribution-swatch { flex: none; width: 7px; height: 7px; border-radius: 2px; }
-.selected-distribution-label { display: flex; align-items: baseline; gap: 6px; min-width: 0; font-size: 13px; line-height: 20px; white-space: nowrap; }
+.selected-distribution-label { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 6px; min-width: 0; font-size: 13px; line-height: 20px; white-space: nowrap; }
 .selected-distribution-label > span { color: var(--text-tertiary); font-size: 12px; }
 .selected-distribution-count { flex: none; font-size: 14px; font-weight: 500; line-height: 20px; }
+@container distribution (max-width: 212px) {
+  .selected-distribution-key > li { column-gap: 6px; }
+  .selected-distribution-label { column-gap: 4px; font-size: 12px; }
+  .selected-distribution-count { font-size: 13px; }
+}
 .central-flow .flow-trends.selected-sidebar-card .trend-header { margin: 0 0 22px; }
 .central-flow .flow-trends.selected-sidebar-card .trend-view-select { width: 100%; max-width: none; padding-inline: 10px; border-radius: var(--radius-control); }
 .central-flow .flow-trends.selected-sidebar-card .chart-canvas { height: 180px; min-height: 180px; }
