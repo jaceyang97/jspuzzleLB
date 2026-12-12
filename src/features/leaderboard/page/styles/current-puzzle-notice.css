@@ -3,6 +3,7 @@
 .leaderboard-header.lh--selected .current-puzzle-notice .header-activity-row { justify-content: center; }
 .leaderboard-header.lh--selected .current-puzzle-notice .header-activity-context { display: flex; flex: none; min-width: 0; max-width: 100%; }
 .leaderboard-header.lh--selected .current-puzzle-notice .header-activity-preview { gap: 8px; }
+.current-puzzle-status { flex: 0 1 26rem; min-height: 44px; color: var(--text-secondary); font-size: 14px; }
 .leaderboard-header.lh--selected .current-puzzle-notice .solver-chip { min-width: 44px; min-height: 44px; max-width: none; padding: 0; gap: 0; border-radius: var(--radius-control); background: transparent; font-size: 14px; font-weight: 500; line-height: 18px; }
 .leaderboard-header.lh--selected .current-puzzle-notice .solver-chip-initial { display: none; }
 .leaderboard-header.lh--selected .current-puzzle-notice .solver-chip-name { display: block; padding: 4px 10px; border: 1px solid var(--border-secondary); border-radius: var(--radius-control); background: var(--bg-primary); color: var(--text-primary); font-size: 14px; font-weight: 500; line-height: 18px; overflow: visible; text-overflow: clip; white-space: nowrap; transition: background-color 150ms ease-out, border-color 150ms ease-out; }
@@ -29,12 +30,14 @@
 .current-puzzle-new { flex: none; color: var(--accent-primary); font-size: 12px; font-weight: 600; line-height: 16px; letter-spacing: .055em; white-space: nowrap; }
 .current-puzzle-for { flex: none; color: var(--text-tertiary); font-size: 14px; }
 .current-puzzle-title { display: inline-flex; align-items: center; min-width: 0; min-height: 44px; color: var(--text-primary); font-size: 15px; font-weight: 500; line-height: 22px; text-decoration: underline; text-decoration-color: var(--text-muted); text-decoration-thickness: 1px; text-underline-offset: 4px; overflow-wrap: anywhere; touch-action: manipulation; }
+.current-puzzle-notice--quiet .current-puzzle-title { text-decoration: underline; }
 .current-puzzle-title:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 4px; border-radius: var(--radius-xs); }
 @container leaderboard-header (max-width: 600px) {
   .current-puzzle-content { flex-direction: column; gap: 6px; }
   .current-puzzle-context { max-width: 100%; }
   .leaderboard-header.lh--selected .current-puzzle-notice .header-activity { width: 100%; flex: auto; }
   .leaderboard-header.lh--selected .current-puzzle-notice .header-activity-row { flex-direction: column; gap: 4px; }
+  .current-puzzle-status { flex: none; }
 }
 @media (hover: hover) and (pointer: fine) { .current-puzzle-title:hover { text-decoration-color: currentColor; } }
 @media (hover: hover) and (pointer: fine) {
