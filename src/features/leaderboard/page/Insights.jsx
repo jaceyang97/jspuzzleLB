@@ -6,7 +6,6 @@ import useInfiniteWindow from './useInfiniteWindow';
 
 export { default as TotalSolversCard } from './TotalSolversCard';
 export { default as NewReturningCard } from './NewReturningCard';
-export { default as ProjectInfoCard } from './ProjectInfoCard';
 
 const number = (value) => value.toLocaleString('en-US');
 const groups = [

@@ -2,12 +2,12 @@
   --rs-paper: #faf9f6;
   --rs-surface: #f0eee8;
   --rs-ink: #282723;
-  --rs-muted: #716d65;
+  --rs-muted: #6d6961;
   --rs-rule: #d9d5ca;
   --rs-accent: #ad4c32;
   --rs-accent-soft: #ebd1c3;
   --rs-neutral: #a6aaa1;
-  min-height: 100vh;
+  min-height: 100dvh;
   height: 100%;
   overflow-y: auto;
   color: var(--rs-ink);

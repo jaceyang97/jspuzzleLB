@@ -23,6 +23,8 @@ export function Icon({ name, size = 20 }) {
     search: <><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 4.5 4.5" /></>,
     close: <path d="m6 6 12 12M6 18 18 6" />,
     arrow: <path d="M5 12h14m-6-6 6 6-6 6" />,
+    history: <path d="M3 12a9 9 0 1 1 2.7 6.4M3 12V6m0 6h6m3-4v4l3 2" />,
+    users: <><circle cx="9" cy="8" r="3" /><path d="M3 20v-2a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v2m6 0v-2a3 3 0 0 0-2.5-3M15.5 5.3a3 3 0 0 1 0 5.4" /></>,
     sun: <><circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" /></>,
     moon: <path d="M20.5 13A8.6 8.6 0 0 1 11 3.5 8.6 8.6 0 1 0 20.5 13Z" />,
     chevronDown: <path d="m5 8.5 7 7 7-7" />,

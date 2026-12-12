@@ -134,7 +134,7 @@
 .flow-rank-number, .flow-rank-change, .flow-score strong { font-family: 'Geist Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; font-synthesis: none; }
 .flow-rank-number { display: block; text-align: center; }
 .flow-rank-change { position: absolute; inset-inline-start: calc(100% + var(--flow-rank-gap)); top: 50%; transform: translateY(-50%); width: max-content; color: var(--text-tertiary); font-size: var(--flow-row-change-size); font-weight: 400; line-height: 1.1; white-space: nowrap; text-align: start; }
-.flow-rank-change[data-direction='up'] { color: color-mix(in srgb, var(--rank-up) 80%, var(--text-primary)); }
+.flow-rank-change[data-direction='up'] { color: color-mix(in srgb, var(--rank-up) 75%, var(--text-primary)); }
 .flow-rank-change[data-direction='down'] { color: var(--danger); }
 .flow-rank-change[data-direction='new'] { color: var(--accent-primary); }
 .central-flow .flow-record-context { position: absolute; inset-inline: 0; top: calc(100% - 24px); min-height: 20px; font-size: 13px; line-height: 20px; opacity: 0; transition: opacity 120ms ease-out; }

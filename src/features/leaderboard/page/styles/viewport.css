@@ -11,7 +11,10 @@
   .central-flow .flow-layout { grid-template-columns: minmax(224px, .3fr) minmax(0, 1fr) minmax(224px, .3fr); row-gap: 16px; }
   .central-flow .flow-rail { --flow-card-padding: 16px; --flow-card-gap: 12px; display: grid; grid-template-rows: repeat(2, minmax(0, 1fr)) minmax(210px, 1fr); align-items: stretch; gap: 16px; height: var(--flow-rail-height, 640px); max-height: none; padding: 0; margin: 0; overflow: visible; }
   .central-flow .flow-rail--right > .flow-puzzles { grid-row: span 2; }
+  .central-flow .flow-rail--right { grid-template-rows: repeat(2, minmax(0, 1fr)) minmax(min-content, 1fr); }
+  .central-flow .flow-rail--right:has(.feedback-history) { grid-template-rows: repeat(2, minmax(0, 1fr)) clamp(362px, 60%, 445px); }
   .central-flow .flow-rail > .selected-sidebar-card { min-height: 0; min-width: 0; padding: var(--flow-card-padding); }
+  .central-flow .flow-rail--right > .flow-about { min-height: 235px; }
   .central-flow .flow-rail > .flow-community { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: var(--flow-card-gap); }
   .central-flow .flow-rail .selected-population { container-type: size; }
   .central-flow .flow-rail .selected-population > svg { width: 100%; height: 100%; aspect-ratio: auto; }

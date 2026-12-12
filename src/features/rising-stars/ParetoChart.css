@@ -1,4 +1,4 @@
-.rs-pareto { --rs-pareto-teal: #1d7f8e; --rs-pareto-red: #c74338; --rs-pareto-gray: #bfc7ca; width: 100%; max-width: 664px; min-width: 0; margin: 28px auto; padding: 24px 32px 20px; box-sizing: border-box; border-radius: 4px; background: var(--rs-surface, #f0eee8); color: var(--rs-ink, #282723); }
+.rs-pareto { --rs-pareto-teal: #1b7481; --rs-pareto-red: #ba3c34; --rs-pareto-gray: #bfc7ca; width: 100%; max-width: 664px; min-width: 0; margin: 28px auto; padding: 24px 32px 20px; box-sizing: border-box; border-radius: 4px; background: var(--rs-surface, #f0eee8); color: var(--rs-ink, #282723); }
 [data-theme='dark'] .rs-pareto { --rs-pareto-teal: #77cbd1; --rs-pareto-red: #f18a76; --rs-pareto-gray: #687472; }
 .rs-pareto *, .rs-pareto *::before, .rs-pareto *::after { box-sizing: border-box; }
 .rs-pareto-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap; margin-bottom: 16px; font-size: 12px; line-height: 1.5; }

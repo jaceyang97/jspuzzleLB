@@ -165,7 +165,9 @@ export const useTheme = (effect: 'fade' | 'reveal' = 'fade') => {
     if (!window.matchMedia) return;
     const media = window.matchMedia('(prefers-color-scheme: dark)');
     const handleChange = (event: MediaQueryListEvent) => {
-      if (!explicitChoice.current && !savedTheme()) changeTheme(event.matches ? 'dark' : 'light', false);
+      if (!explicitChoice.current && !savedTheme()) {
+        changeTheme(event.matches && window.innerWidth > 768 ? 'dark' : 'light', false);
+      }
     };
     if (media.addEventListener) {
       media.addEventListener('change', handleChange);

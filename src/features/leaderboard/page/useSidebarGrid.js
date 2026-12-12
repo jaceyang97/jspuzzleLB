@@ -1,12 +1,17 @@
-import { useLayoutEffect, useRef } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 
 export default function useSidebarGrid() {
   const layout = useRef(null);
+  const [showStatsDialog, setShowStatsDialog] = useState(false);
   useLayoutEffect(() => {
     const element = layout.current;
     let frame = null;
     const measure = () => {
-      if (window.matchMedia('(max-width: 1120px), (max-height: 700px)').matches) { delete element.dataset.railLayout; return; }
+      if (window.matchMedia('(max-width: 1120px), (max-height: 700px)').matches) {
+        delete element.dataset.railLayout;
+        setShowStatsDialog(true);
+        return;
+      }
       const primary = element.querySelector('.flow-primary');
       const columns = element.querySelector('.flow-columns');
       const gap = parseFloat(getComputedStyle(element).rowGap);
@@ -14,7 +19,9 @@ export default function useSidebarGrid() {
       const height = Math.floor(window.innerHeight - start - 16);
       element.style.setProperty('--flow-rail-height', `${height}px`);
       element.dataset.railDensity = height < 660 ? 'compact' : 'regular';
-      element.dataset.railLayout = height < 560 ? 'dialog' : 'columns';
+      const needsDialog = height < 560;
+      element.dataset.railLayout = needsDialog ? 'dialog' : 'columns';
+      setShowStatsDialog(needsDialog);
     };
     const schedule = () => {
       if (frame !== null) return;
@@ -31,5 +38,5 @@ export default function useSidebarGrid() {
       if (frame !== null) cancelAnimationFrame(frame);
     };
   }, []);
-  return layout;
+  return { layout, showStatsDialog };
 }

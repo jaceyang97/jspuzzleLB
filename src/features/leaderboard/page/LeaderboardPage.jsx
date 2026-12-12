@@ -1,14 +1,16 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Button } from '@ui-sdk/react/button';
 import { Tabs, TabsPanel } from '@ui-sdk/react/tabs';
 import { Dialog, DialogClose, DialogContent, DialogTitle, DialogTrigger } from '@ui-sdk/react/dialog';
 import { SelectedRankedRows, SelectedRankingHeader, SelectedRankingTabs } from './Rankings';
 import { EmptyState, Icon, scopes, useRankings } from './shared';
 import SolverSearch from './SolverSearch';
-import { CommunityCard, TotalSolversCard, NewReturningCard, ProjectInfoCard, PuzzlesCard } from './Insights';
+import { CommunityCard, TotalSolversCard, NewReturningCard, PuzzlesCard } from './Insights';
+import ProjectInfoCard, { useFeedbackForm } from './ProjectInfoCard';
 import useRankedPuzzles from './useRankedPuzzles';
 import usePageWindow from './usePageWindow';
 import useSidebarGrid from './useSidebarGrid';
+import { useFeedbackHistory } from './FeedbackHistory';
 import LeaderboardHeader from './LeaderboardHeader';
 import useElevator from './useElevator';
 import ElevatorMessages from './ElevatorMessages';
@@ -60,13 +62,30 @@ export default function LeaderboardPage(props) {
   const { puzzles, loading, error, rankedPuzzles, totalMonths } = useRankedPuzzles(data);
   const primary = useRef(null);
   const tools = useRef(null);
-  const layout = useSidebarGrid();
+  const { layout, showStatsDialog } = useSidebarGrid();
+  const { slug: historySlug, open: openHistory, close: closeHistory } = useFeedbackHistory();
+  const feedback = useFeedbackForm();
   const [statsOpen, setStatsOpen] = useState(false);
   const [statsVisited, setStatsVisited] = useState(false);
   const changeStats = (open) => {
     if (open) setStatsVisited(true);
+    else if (historySlug) closeHistory();
     setStatsOpen(open);
   };
+  const focusHistory = (open) => {
+    if (!open || !historySlug) return;
+    const card = document.getElementById('stats-feedback');
+    card?.scrollIntoView({ block: 'end' });
+    card?.querySelector('.feedback-history-back')?.focus({ preventScroll: true });
+  };
+  useLayoutEffect(() => {
+    if (!showStatsDialog) {
+      setStatsOpen(false);
+    } else if (historySlug) {
+      setStatsVisited(true);
+      setStatsOpen(true);
+    }
+  }, [historySlug, showStatsDialog]);
   const resetResults = () => {
     const start = primary.current?.getBoundingClientRect().top + window.scrollY;
     const top = Math.max(0, start - (tools.current?.getBoundingClientRect().height || 0));
@@ -75,9 +94,9 @@ export default function LeaderboardPage(props) {
   const changeSearch = (value) => { resetResults(); setSearch(value); };
   const changeScope = (value) => { if (value) { resetResults(); setScope(value); } };
   const onCommunity = (event) => {
-    if (layout.current?.dataset.railLayout === 'dialog' || window.matchMedia('(max-width: 1120px), (max-height: 700px)').matches) { event.preventDefault(); changeStats(true); }
+    if (showStatsDialog) { event.preventDefault(); changeStats(true); }
   };
-  return <Dialog open={statsOpen} onOpenChange={changeStats}><div className="lab ladder arena arena--monument central-flow">
+  return <Dialog open={statsOpen} onOpenChange={changeStats} onOpenChangeComplete={focusHistory}><div className="lab ladder arena arena--monument central-flow">
     <a href="#main-rankings" className="lab-skip">Skip to rankings</a>
     <div className="arena-page"><Header {...props} onSelect={(name) => onSelect(name, 'new_today')} onCommunity={onCommunity} />
       <Tabs value={scope} onValueChange={changeScope} aria-label="Rankings" className="flow-layout" ref={layout}>
@@ -93,7 +112,10 @@ export default function LeaderboardPage(props) {
             }} />}
           </TabsPanel>)}
         </main>
-        <aside className="flow-rail flow-rail--right ladder-insights" aria-label="Puzzle rankings"><PuzzlesCard rows={rankedPuzzles} error={error} totalPuzzles={data.totalPuzzles} totalMonths={totalMonths} /><ProjectInfoCard /></aside>
+        <aside className="flow-rail flow-rail--right ladder-insights" aria-label="Puzzle rankings">
+          <PuzzlesCard rows={rankedPuzzles} error={error} totalPuzzles={data.totalPuzzles} totalMonths={totalMonths} />
+          <ProjectInfoCard historySlug={historySlug} onOpenHistory={openHistory} onBack={closeHistory} feedback={feedback} />
+        </aside>
       </Tabs>
     </div>
     <DialogContent keepMounted className="flow-stats-dialog">
@@ -106,12 +128,18 @@ export default function LeaderboardPage(props) {
               if (!target || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
               event.preventDefault();
               target.scrollIntoView({ block: 'start' });
-              (target.querySelector('textarea') ?? target).focus({ preventScroll: true });
+              (target.querySelector('.feedback-history-back') ?? target).focus({ preventScroll: true });
             }}>{label}</a>;
           })}
         </nav>
       </header>
-      {statsVisited && <div className="flow-dialog-panels ladder-insights"><TotalSolversCard data={data} id="stats-trends" /><NewReturningCard puzzles={puzzles} loading={loading} /><CommunityCard data={data} id="stats-community" /><PuzzlesCard id="stats-puzzles" rows={rankedPuzzles} error={error} totalPuzzles={data.totalPuzzles} totalMonths={totalMonths} /><ProjectInfoCard id="stats-feedback" /></div>}
+      {statsVisited && <div className="flow-dialog-panels ladder-insights">
+        <TotalSolversCard data={data} id="stats-trends" />
+        <NewReturningCard puzzles={puzzles} loading={loading} />
+        <CommunityCard data={data} id="stats-community" />
+        <PuzzlesCard id="stats-puzzles" rows={rankedPuzzles} error={error} totalPuzzles={data.totalPuzzles} totalMonths={totalMonths} />
+        <ProjectInfoCard id="stats-feedback" historySlug={historySlug} onOpenHistory={openHistory} onBack={closeHistory} feedback={feedback} />
+      </div>}
     </DialogContent>
   </div></Dialog>;
 }
