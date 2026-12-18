@@ -1,10 +1,12 @@
 import { useSyncExternalStore } from 'react';
 import { createLocalStorage } from '@ui-sdk/core';
+import { resolveSolverAlias } from '../../../utils/solverAliases';
 
 const savedSolver = createLocalStorage('jspuzzle.my-profile');
 
 export function useSavedSolver() {
-  return useSyncExternalStore(savedSolver.subscribe, savedSolver.get, () => null);
+  const name = useSyncExternalStore(savedSolver.subscribe, savedSolver.get, () => null);
+  return resolveSolverAlias(name);
 }
 
 export function saveSolver(name: string | null) {

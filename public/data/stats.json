@@ -1,8 +1,8 @@
 {
   "totalPuzzles": 154,
-  "uniqueSolvers": 19643,
+  "uniqueSolvers": 19642,
   "solverDistribution": {
-    "onePuzzle": 14940,
+    "onePuzzle": 14939,
     "twoToNine": 4404,
     "tenPlus": 299
   },
@@ -40,14 +40,14 @@
       "puzzlesSolved": 65,
       "firstAppearance": "October 2020",
       "lastSolve": "December 2026",
-      "rankChange": 0
+      "rankChange": 1
     },
     {
       "name": "Gareth Owen",
-      "puzzlesSolved": 64,
+      "puzzlesSolved": 65,
       "firstAppearance": "July 2020",
       "lastSolve": "November 2026",
-      "rankChange": -1
+      "rankChange": 0
     },
     {
       "name": "Evan Semet",
@@ -101641,13 +101641,6 @@
       "rankChange": -41
     },
     {
-      "name": "gareth owen",
-      "puzzlesSolved": 1,
-      "firstAppearance": "August 2024",
-      "lastSolve": "August 2024",
-      "rankChange": -41
-    },
-    {
       "name": "Pamil Tscherev",
       "puzzlesSolved": 1,
       "firstAppearance": "August 2024",
@@ -137535,6 +137528,12 @@
       "length": 54
     },
     {
+      "solver": "Gareth Owen",
+      "start": "Dec 2022",
+      "end": "Dec 2025",
+      "length": 37
+    },
+    {
       "solver": "Danica Xiong",
       "start": "Dec 2023",
       "end": "Dec 2026",
@@ -137575,12 +137574,6 @@
       "start": "Apr 2025",
       "end": "Dec 2026",
       "length": 21
-    },
-    {
-      "solver": "Gareth Owen",
-      "start": "Dec 2022",
-      "end": "Jul 2024",
-      "length": 20
     },
     {
       "solver": "Manuel Felizardo Roxo",
@@ -147572,119 +147565,119 @@
     },
     {
       "month": "Aug 2024",
-      "totalSolvers": 7756
+      "totalSolvers": 7755
     },
     {
       "month": "Sep 2024",
-      "totalSolvers": 7943
+      "totalSolvers": 7942
     },
     {
       "month": "Oct 2024",
-      "totalSolvers": 8658
+      "totalSolvers": 8657
     },
     {
       "month": "Nov 2024",
-      "totalSolvers": 8968
+      "totalSolvers": 8967
     },
     {
       "month": "Dec 2024",
-      "totalSolvers": 9774
+      "totalSolvers": 9773
     },
     {
       "month": "Jan 2025",
-      "totalSolvers": 9968
+      "totalSolvers": 9967
     },
     {
       "month": "Feb 2025",
-      "totalSolvers": 10104
+      "totalSolvers": 10103
     },
     {
       "month": "Mar 2025",
-      "totalSolvers": 10937
+      "totalSolvers": 10936
     },
     {
       "month": "Apr 2025",
-      "totalSolvers": 11500
+      "totalSolvers": 11499
     },
     {
       "month": "May 2025",
-      "totalSolvers": 11542
+      "totalSolvers": 11541
     },
     {
       "month": "Jun 2025",
-      "totalSolvers": 11645
+      "totalSolvers": 11644
     },
     {
       "month": "Jul 2025",
-      "totalSolvers": 11765
+      "totalSolvers": 11764
     },
     {
       "month": "Aug 2025",
-      "totalSolvers": 11886
+      "totalSolvers": 11885
     },
     {
       "month": "Sep 2025",
-      "totalSolvers": 12113
+      "totalSolvers": 12112
     },
     {
       "month": "Oct 2025",
-      "totalSolvers": 12580
+      "totalSolvers": 12579
     },
     {
       "month": "Nov 2025",
-      "totalSolvers": 12814
+      "totalSolvers": 12813
     },
     {
       "month": "Dec 2025",
-      "totalSolvers": 13182
+      "totalSolvers": 13181
     },
     {
       "month": "Jan 2026",
-      "totalSolvers": 13192
+      "totalSolvers": 13191
     },
     {
       "month": "Feb 2026",
-      "totalSolvers": 13776
+      "totalSolvers": 13775
     },
     {
       "month": "Mar 2026",
-      "totalSolvers": 13811
+      "totalSolvers": 13810
     },
     {
       "month": "Apr 2026",
-      "totalSolvers": 13849
+      "totalSolvers": 13848
     },
     {
       "month": "May 2026",
-      "totalSolvers": 14175
+      "totalSolvers": 14174
     },
     {
       "month": "Jun 2026",
-      "totalSolvers": 14904
+      "totalSolvers": 14903
     },
     {
       "month": "Jul 2026",
-      "totalSolvers": 15514
+      "totalSolvers": 15513
     },
     {
       "month": "Aug 2026",
-      "totalSolvers": 16315
+      "totalSolvers": 16314
     },
     {
       "month": "Sep 2026",
-      "totalSolvers": 16911
+      "totalSolvers": 16910
     },
     {
       "month": "Oct 2026",
-      "totalSolvers": 17401
+      "totalSolvers": 17400
     },
     {
       "month": "Nov 2026",
-      "totalSolvers": 19552
+      "totalSolvers": 19551
     },
     {
       "month": "Dec 2026",
-      "totalSolvers": 19643
+      "totalSolvers": 19642
     }
   ],
   "mostSolvedPuzzles": [
@@ -148680,5 +148673,5 @@
       }
     ]
   },
-  "generatedAt": "2026-12-17T17:36:28.079374+00:00"
+  "generatedAt": "2026-12-18T16:49:57.580652+00:00"
 }

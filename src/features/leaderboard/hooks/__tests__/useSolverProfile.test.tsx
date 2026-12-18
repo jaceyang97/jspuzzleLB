@@ -22,6 +22,15 @@ describe('useSolverProfile', () => {
     expect(trackEvent).toHaveBeenCalledWith('solver_profile_open', { solver: 'Calvin Pozderac', source: 'url' });
   });
 
+  test('opens a confirmed alias link using the merged profile', () => {
+    window.history.replaceState(null, '', '/?view=streaks&solver=gareth+owen');
+    const push = jest.spyOn(window.history, 'pushState');
+    const { result } = renderHook(() => useSolverProfile('streaks'));
+
+    expect(result.current.selectedSolver).toBe('Gareth Owen');
+    expect(push).not.toHaveBeenCalled();
+  });
+
   test('preserves other URL parameters and records the profile source and dwell time', () => {
     const now = jest.spyOn(Date, 'now').mockReturnValue(1000);
     const { result } = renderHook(() => useSolverProfile('rising-stars'));

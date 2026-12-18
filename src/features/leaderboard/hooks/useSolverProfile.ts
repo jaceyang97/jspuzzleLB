@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { trackEvent } from '../../../utils/analytics';
+import { resolveSolverAlias } from '../../../utils/solverAliases';
 
-const solverFromUrl = () => new URLSearchParams(window.location.search).get('solver');
+const solverFromUrl = () => resolveSolverAlias(new URLSearchParams(window.location.search).get('solver'));
 
 export function useSolverProfile(source: string) {
   const [selectedSolver, setSelectedSolver] = useState<string | null>(solverFromUrl);
@@ -27,7 +28,7 @@ export function useSolverProfile(source: string) {
 
   useEffect(() => {
     const url = new URL(window.location.href);
-    if (url.searchParams.get('solver') === selectedSolver) return;
+    if (resolveSolverAlias(url.searchParams.get('solver')) === selectedSolver) return;
     if (selectedSolver) url.searchParams.set('solver', selectedSolver);
     else url.searchParams.delete('solver');
     window.history.pushState(null, '', url);

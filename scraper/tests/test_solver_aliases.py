@@ -11,10 +11,12 @@ class SolverAliasTests(unittest.TestCase):
         self.assertEqual(
             clean_solver_names([
                 " elias botsford (team) ", "Elias Botsford", "ELIAS BOTSFORD",
+                "gareth owen", "Gareth Owen", "GARETH OWEN",
                 "elias other", "Other Solver",
             ]),
             [
                 "Elias Botsford", "Elias Botsford", "ELIAS BOTSFORD",
+                "Gareth Owen", "Gareth Owen", "GARETH OWEN",
                 "elias other", "Other Solver",
             ],
         )

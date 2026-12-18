@@ -1,7 +1,9 @@
 from __future__ import annotations
 
+import json
 import re
 from datetime import datetime
+from pathlib import Path
 from typing import List, Optional
 
 from bs4 import BeautifulSoup
@@ -28,9 +30,9 @@ _NON_SOLVER_ROWS = frozenset({
 })
 
 # Confirmed aliases must stay merged when upstream leaderboards are refreshed.
-_SOLVER_ALIASES = {
-    "elias botsford": "Elias Botsford",
-}
+_SOLVER_ALIASES = json.loads(
+    (Path(__file__).resolve().parents[2] / "solver-aliases.json").read_text(encoding="utf-8")
+)
 
 
 def clean_solver_name(name: str) -> str:
