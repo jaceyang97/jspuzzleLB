@@ -5,7 +5,7 @@ export const feedbackEntries = [
     date: '2026-12',
     topic: 'Restored streak',
     quote: `Very minor one. I'm both "[First Last]" and "[first last]" from [month] which breaks my streak ! Many thanks for producing this page, great work.`,
-    note: 'Thanks for catching this! I merged the two names, and the missing solve now counts toward your streak.',
+    note: 'fix it.',
   },
 
   {
