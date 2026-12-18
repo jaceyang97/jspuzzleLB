@@ -5,7 +5,7 @@ export const feedbackEntries = [
     date: '2026-12',
     topic: 'Restored streak',
     quote: `Very minor one. I'm both "[First Last]" and "[first last]" from [month] which breaks my streak ! Many thanks for producing this page, great work.`,
-    note: 'fix it.',
+    note: 'Fixed it.',
   },
 
   {
