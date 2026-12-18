@@ -27,9 +27,9 @@ test('opens the full feedback history and returns to the form with the draft int
     fireEvent.click(screen.getByRole('button', { name: 'Past feedback' }));
     expect(screen.getByRole('region', { name: 'Feedback messages' })).toBeInTheDocument();
     const topics = screen.getAllByRole('article').map(article => article.getAttribute('aria-label'));
-    expect(topics).toEqual(['The dashboard', 'Group solves', 'Late additions', 'Profile names', 'Duplicate puzzle', 'Percentile']);
+    expect(topics).toEqual(['The dashboard', 'Group solves', 'Late additions', 'Profile names', 'Duplicate puzzle', 'Percentile', 'Restored streak']);
     expect(screen.getAllByRole('time').map(time => time.getAttribute('datetime')))
-      .toEqual(['2025-03-15', '2025-11', '2026-04-25', '2026-11-03', '2026-11', '2026-12-02']);
+      .toEqual(['2025-03-15', '2025-11', '2026-04-25', '2026-11-03', '2026-11', '2026-12-02', '2026-12']);
     expect(window.location.search).toBe('?view=streaks&qa=history');
     fireEvent.click(screen.getByRole('button', { name: 'Back to feedback form' }));
     expect(await screen.findByRole('textbox')).toHaveValue('A draft');
