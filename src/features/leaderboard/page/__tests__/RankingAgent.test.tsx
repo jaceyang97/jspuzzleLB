@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { act, fireEvent, render, screen } from '@testing-library/react';
-import '@testing-library/jest-dom';
 import { createAgent } from '@ui-sdk/react/agent';
 import { Tabs } from '@ui-sdk/react/tabs';
 import { SelectedRankingTabs } from '../Rankings';
@@ -39,7 +38,7 @@ test('an agent can find the ranking choices and update the same controls as a re
 });
 
 test('an exact global match takes precedence over a higher-ranked prefix and Escape preserves the filter', async () => {
-  const onSelect = jest.fn();
+  const onSelect = vi.fn();
   render(<RankingControls onSelect={onSelect} />);
   const field = screen.getByRole('combobox', { name: 'Find a solver' });
   fireEvent.click(screen.getByRole('tab', { name: 'Rising stars' }));

@@ -1,5 +1,4 @@
 import React from 'react';
-import '@testing-library/jest-dom';
 import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import ArchiveNotice from '../ArchiveNotice';
 
@@ -16,20 +15,20 @@ test('the archive links to the retirement paragraph before the project story', (
 describe('farewell confetti', () => {
   const originalMatchMedia = window.matchMedia;
   const layer = () => document.querySelector('[data-archive-confetti]');
-  const paint = () => act(() => jest.advanceTimersByTime(32));
-  const end = (target, name = 'archive-confetti-fall') => target.dispatchEvent(Object.assign(
-    new Event('animationend', { bubbles: true }), { animationName: name },
-  ));
+  const paint = () => act(() => vi.advanceTimersByTime(32));
+  const end = (target, name = 'archive-confetti-fall') => target.dispatchEvent(
+    new AnimationEvent('animationend', { bubbles: true, animationName: name }),
+  );
   let motion;
 
   beforeEach(() => {
-    jest.useFakeTimers();
+    vi.useFakeTimers();
     motion = Object.assign(new EventTarget(), { matches: false });
     window.matchMedia = () => motion;
   });
 
   afterEach(() => {
-    jest.useRealTimers();
+    vi.useRealTimers();
     window.matchMedia = originalMatchMedia;
     localStorage.clear();
   });
@@ -44,7 +43,7 @@ describe('farewell confetti', () => {
     const pieces = [...layer().children];
     expect(pieces.length).toBeGreaterThan(0);
     act(() => {
-      jest.advanceTimersByTime(6000);
+      vi.advanceTimersByTime(6000);
       end(pieces[0].firstChild, 'flip');
       for (const piece of pieces.slice(1)) end(piece, 'archive-confetti-fall');
     });

@@ -2,19 +2,19 @@ import { act, renderHook } from '@testing-library/react';
 import { trackEvent } from '../../../../utils/analytics';
 import { useSolverProfile } from '../useSolverProfile';
 
-jest.mock('../../../../utils/analytics', () => ({ trackEvent: jest.fn() }));
+vi.mock('../../../../utils/analytics', () => ({ trackEvent: vi.fn() }));
 
 describe('useSolverProfile', () => {
   beforeEach(() => {
     window.history.replaceState(null, '', '/?view=rising-stars');
-    jest.clearAllMocks();
+    vi.clearAllMocks();
   });
 
-  afterEach(() => jest.restoreAllMocks());
+  afterEach(() => vi.restoreAllMocks());
 
   test('opens a shared profile without adding a duplicate history entry', () => {
     window.history.replaceState(null, '', '/?view=rising-stars&solver=Calvin%20Pozderac');
-    const push = jest.spyOn(window.history, 'pushState');
+    const push = vi.spyOn(window.history, 'pushState');
     const { result } = renderHook(() => useSolverProfile('rising-stars'));
 
     expect(result.current.selectedSolver).toBe('Calvin Pozderac');
@@ -24,7 +24,7 @@ describe('useSolverProfile', () => {
 
   test('opens a confirmed alias link using the merged profile', () => {
     window.history.replaceState(null, '', '/?view=streaks&solver=gareth+owen');
-    const push = jest.spyOn(window.history, 'pushState');
+    const push = vi.spyOn(window.history, 'pushState');
     const { result } = renderHook(() => useSolverProfile('streaks'));
 
     expect(result.current.selectedSolver).toBe('Gareth Owen');
@@ -32,7 +32,7 @@ describe('useSolverProfile', () => {
   });
 
   test('preserves other URL parameters and records the profile source and dwell time', () => {
-    const now = jest.spyOn(Date, 'now').mockReturnValue(1000);
+    const now = vi.spyOn(Date, 'now').mockReturnValue(1000);
     const { result } = renderHook(() => useSolverProfile('rising-stars'));
 
     act(() => result.current.openSolver('Danica Xiong'));
@@ -49,7 +49,7 @@ describe('useSolverProfile', () => {
   test('follows browser history without pushing another entry', () => {
     const { result } = renderHook(() => useSolverProfile('top-solvers'));
     act(() => result.current.openSolver('Calvin Pozderac'));
-    const push = jest.spyOn(window.history, 'pushState');
+    const push = vi.spyOn(window.history, 'pushState');
 
     act(() => {
       window.history.replaceState(null, '', '/?view=rising-stars');

@@ -6,7 +6,7 @@ afterEach(() => { global.fetch = originalFetch; });
 
 test('loads all three archived rankings and chart summaries without fetching individual solve histories', async () => {
   const snapshot = JSON.parse(readFileSync('public/data/stats.json', 'utf8'));
-  global.fetch = jest.fn().mockResolvedValue({ ok: true, json: async () => snapshot });
+  global.fetch = vi.fn().mockResolvedValue({ ok: true, json: async () => snapshot });
   const data = await loadLeaderboardData();
   expect(global.fetch).toHaveBeenCalledTimes(1);
   expect(global.fetch).toHaveBeenCalledWith('/data/stats.json');
@@ -21,7 +21,7 @@ test('loads all three archived rankings and chart summaries without fetching ind
 });
 
 test('reports an unavailable snapshot without calculating a different ranking', async () => {
-  global.fetch = jest.fn().mockResolvedValue({ ok: false, status: 503 });
+  global.fetch = vi.fn().mockResolvedValue({ ok: false, status: 503 });
   await expect(loadLeaderboardData()).rejects.toThrow('503');
   expect(global.fetch).toHaveBeenCalledTimes(1);
 });

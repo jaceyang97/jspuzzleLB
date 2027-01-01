@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { act, fireEvent, render, renderHook, screen } from '@testing-library/react';
-import '@testing-library/jest-dom';
 import { createAgent } from '@ui-sdk/react/agent';
 import SolverSearch from '../SolverSearch';
 import { useRankings } from '../shared';
@@ -14,7 +13,7 @@ const solvers = [
 test('saved profile suggestions show the final rank without monthly movement', async () => {
   saveSolver('Ada');
   try {
-    render(<SolverSearch solvers={[{ name: 'Ada', rankChange: 2 }]} value="" onChange={jest.fn()} onSelect={jest.fn()} />);
+    render(<SolverSearch solvers={[{ name: 'Ada', rankChange: 2 }]} value="" onChange={vi.fn()} onSelect={vi.fn()} />);
     act(() => screen.getByRole('combobox').focus());
     expect((await screen.findByRole('option')).textContent).toBe('AdaOverall #1');
   } finally {
@@ -40,7 +39,7 @@ test('normalizes search without losing original names or published ranks in the 
 });
 
 test('an agent query shares the ranked suggestions and keyboard opens the original name', async () => {
-  const onSelect = jest.fn();
+  const onSelect = vi.fn();
   function Search() {
     const [query, setQuery] = useState('');
     return <SolverSearch solvers={solvers} value={query} onChange={setQuery} onSelect={onSelect} />;

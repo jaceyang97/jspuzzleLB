@@ -1,26 +1,23 @@
 import React from 'react';
 import { fireEvent, render, screen, within } from '@testing-library/react';
-import '@testing-library/jest-dom';
 import { ProfileContent } from '../shared';
 import { useRawPuzzleData } from '../../hooks/useRawPuzzleData';
 
-jest.mock('../../hooks/useRawPuzzleData', () => ({ useRawPuzzleData: jest.fn() }));
+vi.mock('../../hooks/useRawPuzzleData', () => ({ useRawPuzzleData: vi.fn() }));
 
 const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const puzzles = months.map((month, index) => ({ date_text: `${month} 2015`, name: `Puzzle ${index + 1}`, solution_url: `https://example.com/${index + 1}`, solvers: ['Ada Lovelace', 'Grace Hopper'] }));
 const data = { topSolvers: [{ name: 'Ada Lovelace', puzzlesSolved: 12, firstAppearance: 'Jan 2015', lastSolve: 'Dec 2015' }] };
 const initialWidth = window.innerWidth;
 const initialHeight = window.innerHeight;
-const initialResizeObserver = window.ResizeObserver;
 let availableHeight = 520;
 
 beforeEach(() => {
   Object.defineProperty(window, 'innerWidth', { configurable: true, writable: true, value: 1440 });
   Object.defineProperty(window, 'innerHeight', { configurable: true, writable: true, value: 900 });
-  (useRawPuzzleData as jest.Mock).mockReturnValue({ puzzles, loading: false, error: null });
+  vi.mocked(useRawPuzzleData).mockReturnValue({ puzzles, loading: false, error: null });
   availableHeight = 520;
-  window.ResizeObserver = jest.fn().mockImplementation(() => ({ observe: jest.fn(), disconnect: jest.fn() }));
-  jest.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function (this: HTMLElement) {
+  vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function (this: HTMLElement) {
     const height = this.classList.contains('lab-history-page') ? availableHeight : this.tagName === 'THEAD' ? 44 : this.tagName === 'TR' ? 45 : 0;
     return { x: 0, y: 0, width: 600, height, top: 0, left: 0, right: 600, bottom: height, toJSON: () => ({}) };
   });
@@ -29,12 +26,11 @@ beforeEach(() => {
 afterEach(() => {
   window.innerWidth = initialWidth;
   window.innerHeight = initialHeight;
-  window.ResizeObserver = initialResizeObserver;
-  jest.restoreAllMocks();
+  vi.restoreAllMocks();
 });
 
 test('pages through every solved puzzle without requiring an inner scroll area', () => {
-  render(<ProfileContent data={data} name="Ada Lovelace" onClose={jest.fn()} />);
+  render(<ProfileContent data={data} name="Ada Lovelace" onClose={vi.fn()} />);
   const table = screen.getByRole('table');
   expect(within(table).getAllByRole('row')).toHaveLength(11);
   expect(screen.getByText('1–10 of 12')).toBeInTheDocument();
@@ -48,7 +44,7 @@ test('pages through every solved puzzle without requiring an inner scroll area',
 });
 
 test('resizing to a smaller page resets the range and keeps records reachable', () => {
-  render(<ProfileContent data={data} name="Ada Lovelace" onClose={jest.fn()} />);
+  render(<ProfileContent data={data} name="Ada Lovelace" onClose={vi.fn()} />);
   fireEvent.click(screen.getByRole('button', { name: 'Next page' }));
   window.innerWidth = 390;
   availableHeight = 180;
@@ -66,8 +62,8 @@ test('resizing to a smaller page resets the range and keeps records reachable', 
 
 test('choosing a year from a later page resets pagination and preserves the overall metrics', async () => {
   const older = { ...puzzles[0], date_text: 'January 2014', name: 'Earlier puzzle' };
-  (useRawPuzzleData as jest.Mock).mockReturnValue({ puzzles: [...puzzles, older], loading: false, error: null });
-  render(<ProfileContent data={data} name="Ada Lovelace" onClose={jest.fn()} />);
+  vi.mocked(useRawPuzzleData).mockReturnValue({ puzzles: [...puzzles, older], loading: false, error: null });
+  render(<ProfileContent data={data} name="Ada Lovelace" onClose={vi.fn()} />);
   fireEvent.click(screen.getByRole('button', { name: 'Next page' }));
   fireEvent.click(screen.getByLabelText('Filter solved puzzles by year'));
   fireEvent.click(await screen.findByRole('option', { name: '2014' }));
@@ -80,7 +76,7 @@ test('choosing a year from a later page resets pagination and preserves the over
 });
 
 test('a profile bookmark survives remount and can be removed', () => {
-  const mount = () => render(<ProfileContent data={data} name="Ada Lovelace" onClose={jest.fn()} />);
+  const mount = () => render(<ProfileContent data={data} name="Ada Lovelace" onClose={vi.fn()} />);
   const bookmark = () => screen.getByRole('button', { name: 'Save as my profile' });
   const first = mount();
   fireEvent.click(bookmark());
@@ -93,8 +89,8 @@ test('a profile bookmark survives remount and can be removed', () => {
 });
 
 test('keeps pagination present and disabled while puzzle history is loading', () => {
-  (useRawPuzzleData as jest.Mock).mockReturnValue({ puzzles: null, loading: true, error: null });
-  render(<ProfileContent data={data} name="Ada Lovelace" onClose={jest.fn()} />);
+  vi.mocked(useRawPuzzleData).mockReturnValue({ puzzles: null, loading: true, error: null });
+  render(<ProfileContent data={data} name="Ada Lovelace" onClose={vi.fn()} />);
   expect(screen.getByText('Loading puzzle history…')).toBeVisible();
   expect(screen.getByRole('navigation', { name: 'Results pages' })).toBeVisible();
   expect(screen.getByRole('button', { name: 'Next page' })).toHaveAttribute('aria-disabled', 'true');
@@ -102,7 +98,7 @@ test('keeps pagination present and disabled while puzzle history is loading', ()
 });
 
 test('puzzle titles locate the solver while placements remain plain text', () => {
-  render(<ProfileContent data={data} name="Ada Lovelace" onClose={jest.fn()} />);
+  render(<ProfileContent data={data} name="Ada Lovelace" onClose={vi.fn()} />);
   const row = screen.getByRole('row', { name: /^Dec 2015 Puzzle 12 / });
   const link = within(row).getByRole('link', { name: 'Puzzle 12' });
   expect(link).toHaveAttribute('href', 'https://example.com/12#correct-submissions-from:~:text=Ada%20Lovelace');
@@ -113,15 +109,15 @@ test('puzzle titles locate the solver while placements remain plain text', () =>
 });
 
 test('keeps the final puzzle linked to its archived solution', () => {
-  (useRawPuzzleData as jest.Mock).mockReturnValue({
+  vi.mocked(useRawPuzzleData).mockReturnValue({
     puzzles: [{ ...puzzles[11], solution_url: 'https://www.janestreet.com/puzzles/shadowboxing-solution/' }], loading: false, error: null,
   });
-  render(<ProfileContent data={data} name="Ada Lovelace" onClose={jest.fn()} />);
+  render(<ProfileContent data={data} name="Ada Lovelace" onClose={vi.fn()} />);
   expect(screen.getByRole('link', { name: 'Puzzle 12' })).toHaveAttribute('href', 'https://www.janestreet.com/puzzles/shadowboxing-solution/#correct-submissions-from:~:text=Ada%20Lovelace');
 });
 
 test('placement help opens immediately on hover and Escape closes only the explanation', () => {
-  const onClose = jest.fn();
+  const onClose = vi.fn();
   render(<ProfileContent data={data} name="Ada Lovelace" onClose={onClose} />);
   const trigger = screen.getByRole('button', { name: 'About placement' });
   fireEvent.pointerEnter(trigger, { pointerType: 'mouse' });

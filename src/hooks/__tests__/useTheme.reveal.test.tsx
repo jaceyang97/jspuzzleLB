@@ -1,4 +1,3 @@
-import '@testing-library/jest-dom';
 import { act, renderHook, within } from '@testing-library/react';
 import { useTheme } from '../useTheme';
 
@@ -8,12 +7,12 @@ describe('leaderboard theme', () => {
   beforeEach(() => {
     localStorage.clear();
     document.documentElement.removeAttribute('data-theme');
-    window.matchMedia = jest.fn(() => ({ matches: false } as MediaQueryList));
+    window.matchMedia = vi.fn(() => ({ matches: false } as MediaQueryList));
     document.head.innerHTML = '<meta data-testid="theme-color" name="theme-color" content="#ffffff"><link data-testid="site-icon" id="site-icon" rel="icon" href="/js_puzzle_solver_logo.svg">';
   });
 
   afterEach(() => {
-    jest.restoreAllMocks();
+    vi.restoreAllMocks();
     window.matchMedia = matchMedia;
   });
 
@@ -31,8 +30,8 @@ describe('leaderboard theme', () => {
   });
 
   test('renders and toggles when browser storage is denied', async () => {
-    jest.spyOn(Storage.prototype, 'getItem').mockImplementation(() => { throw new DOMException('Denied', 'SecurityError'); });
-    jest.spyOn(Storage.prototype, 'setItem').mockImplementation(() => { throw new DOMException('Denied', 'SecurityError'); });
+    vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => { throw new DOMException('Denied', 'SecurityError'); });
+    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => { throw new DOMException('Denied', 'SecurityError'); });
     const { result } = renderHook(() => useTheme('reveal'));
     expect(result.current.theme).toBe('light');
     await act(async () => result.current.toggleTheme(undefined));

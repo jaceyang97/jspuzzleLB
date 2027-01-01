@@ -1,3 +1,21 @@
+import '@testing-library/jest-dom/vitest';
+
+// jsdom hides manual popovers without implementing the browser's top layer.
+// Preserve the SDK's portal fallback and its explicit open/hidden states.
+if (!HTMLElement.prototype.showPopover) {
+  const style = document.createElement('style');
+  style.textContent = '[popover="manual"][data-open]:not([hidden]) { display: block; }';
+  document.head.appendChild(style);
+}
+
+// React chooses the prefixed event name when AnimationEvent is absent.
+globalThis.AnimationEvent ??= class AnimationEvent extends Event {
+  constructor(type, options = {}) {
+    super(type, options);
+    this.animationName = options.animationName ?? '';
+  }
+};
+
 // jsdom does not implement layout observers or the Web Animations API.
 Element.prototype.getAnimations ??= () => [];
 globalThis.ResizeObserver ??= class {
@@ -23,16 +41,6 @@ globalThis.IntersectionObserver ??= class {
 };
 performance.getEntriesByType ??= () => [];
 
-if (!window.PointerEvent) {
-  window.PointerEvent = class PointerEvent extends MouseEvent {
-    constructor(type, init = {}) {
-      super(type, init);
-      this.pointerType = init.pointerType ?? 'mouse';
-      this.pointerId = init.pointerId ?? 1;
-      this.isPrimary = init.isPrimary ?? true;
-    }
-  };
-}
 Object.defineProperties(document.documentElement, {
   clientWidth: { configurable: true, get: () => window.innerWidth },
   clientHeight: { configurable: true, get: () => window.innerHeight },

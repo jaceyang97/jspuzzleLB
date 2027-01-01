@@ -1,5 +1,4 @@
 import React from 'react';
-import '@testing-library/jest-dom';
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import Tooltip from '../Tooltip';
 
@@ -10,22 +9,22 @@ let anchorBounds = rect(90, 30, 30, 20);
 let clock = 1_700_000_000_000;
 
 beforeEach(() => {
-  jest.useFakeTimers();
-  jest.setSystemTime(clock += 1000);
+  vi.useFakeTimers();
+  vi.setSystemTime(clock += 1000);
   Object.defineProperty(window, 'innerWidth', { configurable: true, value: 320 });
   Object.defineProperty(window, 'innerHeight', { configurable: true, value: 260 });
   anchorBounds = rect(90, 30, 30, 20);
-  jest.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function (this: HTMLElement) {
+  vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function (this: HTMLElement) {
     if (this.classList.contains('ui-tooltip-anchor') || this.tagName === 'BUTTON') return anchorBounds;
     if (this.classList.contains('ui-tooltip-portal')) return rect(0, 0, Math.min(240, window.innerWidth - 16), 180);
     if (this.classList.contains('clip')) return rect(0, 0, 320, 120);
     return rect(0, 0, 0, 0);
   });
-  jest.spyOn(HTMLElement.prototype, 'scrollHeight', 'get').mockImplementation(function (this: HTMLElement) {
+  vi.spyOn(HTMLElement.prototype, 'scrollHeight', 'get').mockImplementation(function (this: HTMLElement) {
     return this.hasAttribute('data-tooltip-content') ? 180 : 0;
   });
 });
-afterEach(() => { cleanup(); jest.restoreAllMocks(); jest.useRealTimers(); });
+afterEach(() => { cleanup(); vi.restoreAllMocks(); vi.useRealTimers(); });
 
 function fixture(extra: Record<string, unknown> = {}) {
   const rendered = render(<div className="clip" style={{ overflowY: 'hidden', borderRadius: 12 }}>
@@ -39,9 +38,9 @@ function fixture(extra: Record<string, unknown> = {}) {
 test('delays the first hover by 400ms', () => {
   const { button } = fixture();
   fireEvent.pointerEnter(button, { pointerType: 'mouse' });
-  act(() => jest.advanceTimersByTime(399));
+  act(() => vi.advanceTimersByTime(399));
   expect(screen.queryByRole('tooltip')).not.toBeInTheDocument();
-  act(() => jest.advanceTimersByTime(1));
+  act(() => vi.advanceTimersByTime(1));
   expect(screen.getByRole('tooltip')).toBeVisible();
 });
 
@@ -78,7 +77,7 @@ test('wraps and constrains tall content to a narrow viewport', () => {
 });
 
 test('repositions on nested scroll and hides when the anchor is clipped out', async () => {
-  jest.useRealTimers();
+  vi.useRealTimers();
   const { button, container } = fixture();
   fireEvent.focus(button);
   const tip = screen.getByRole('tooltip');
@@ -92,7 +91,7 @@ test('repositions on nested scroll and hides when the anchor is clipped out', as
 });
 
 test('lets a pointer cross the gap into the bubble and dismisses it on leaving', async () => {
-  jest.useRealTimers();
+  vi.useRealTimers();
   const { button } = fixture({ openDelay: 30 });
   fireEvent.pointerEnter(button, { pointerType: 'mouse' });
   const tip = await screen.findByRole('tooltip');
@@ -114,7 +113,7 @@ test('mouse clicks do not leave a persistent keyboard-focus bubble', () => {
   fireEvent.pointerLeave(button, { relatedTarget: document.body, pointerType: 'mouse' });
   fireEvent.pointerMove(document.body, { pointerType: 'mouse', clientX: 310, clientY: 250 });
   fireEvent.mouseMove(document.body, { clientX: 310, clientY: 250 });
-  act(() => { jest.advanceTimersByTime(150); });
+  act(() => { vi.advanceTimersByTime(150); });
   expect(screen.queryByRole('tooltip')).not.toBeInTheDocument();
 });
 
@@ -124,7 +123,7 @@ test('keyboard focus stays open until Escape, without moving focus', () => {
   fireEvent.pointerLeave(button, { relatedTarget: document.body, pointerType: 'mouse' });
   fireEvent.pointerMove(document.body, { pointerType: 'mouse', clientX: 310, clientY: 250 });
   fireEvent.mouseMove(document.body, { clientX: 310, clientY: 250 });
-  act(() => { jest.advanceTimersByTime(500); });
+  act(() => { vi.advanceTimersByTime(500); });
   expect(screen.getByRole('tooltip')).toBeVisible();
   fireEvent.keyDown(button, { key: 'Escape' });
   expect(screen.queryByRole('tooltip')).not.toBeInTheDocument();
@@ -150,7 +149,7 @@ test('a pointer click on an already focused trigger does not poison later keyboa
   fireEvent.pointerLeave(button, { relatedTarget: document.body, pointerType: 'mouse' });
   fireEvent.pointerMove(document.body, { pointerType: 'mouse', clientX: 310, clientY: 250 });
   fireEvent.mouseMove(document.body, { clientX: 310, clientY: 250 });
-  act(() => { jest.advanceTimersByTime(150); });
+  act(() => { vi.advanceTimersByTime(150); });
   expect(screen.getByRole('tooltip')).toBeVisible();
 });
 

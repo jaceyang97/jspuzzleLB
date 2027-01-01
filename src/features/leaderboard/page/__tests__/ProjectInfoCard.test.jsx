@@ -1,5 +1,4 @@
 import React from 'react';
-import '@testing-library/jest-dom';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { createAgent } from '@ui-sdk/react/agent';
 import ProjectInfoCard, { useFeedbackForm } from '../ProjectInfoCard';
@@ -55,7 +54,7 @@ test('opens a shared entry in the history and returns to the local form', () => 
 
 test('submits feedback once and clears the draft only after acceptance', async () => {
   let accept;
-  global.fetch = jest.fn(() => new Promise(resolve => { accept = resolve; }));
+  global.fetch = vi.fn(() => new Promise(resolve => { accept = resolve; }));
   render(<Card />);
   const field = screen.getByRole('textbox', { name: 'Features, fixes, feedback…' });
   expect(screen.getByRole('button', { name: 'Send feedback' })).toBeDisabled();
@@ -78,7 +77,7 @@ test.each([
   ['rate limit', async () => ({ ok: false, status: 429 }), 'Please wait a few minutes before sending again.'],
   ['unexpected response', async () => ({ ok: true, json: async () => ({}) }), 'Could not send. Please try again.'],
 ])('keeps the draft after %s', async (_name, response, notice) => {
-  global.fetch = jest.fn(response);
+  global.fetch = vi.fn(response);
   render(<Card />);
   const field = screen.getByRole('textbox', { name: 'Features, fixes, feedback…' });
   fireEvent.input(field, { target: { value: 'Please fix my name.' } });
@@ -89,7 +88,7 @@ test.each([
 });
 
 test('Ctrl+Enter submits while Enter preserves multiline input', async () => {
-  global.fetch = jest.fn(async () => ({ ok: true, json: async () => ({ ok: true }) }));
+  global.fetch = vi.fn(async () => ({ ok: true, json: async () => ({ ok: true }) }));
   render(<Card />);
   const field = screen.getByRole('textbox', { name: 'Features, fixes, feedback…' });
   fireEvent.input(field, { target: { value: 'A suggestion' } });
@@ -101,7 +100,7 @@ test('Ctrl+Enter submits while Enter preserves multiline input', async () => {
 });
 
 test('an agent cannot submit a filled feedback form without human confirmation', async () => {
-  global.fetch = jest.fn();
+  global.fetch = vi.fn();
   const agent = createAgent();
   render(<Card />);
   const field = screen.getByRole('textbox', { name: 'Features, fixes, feedback…' });

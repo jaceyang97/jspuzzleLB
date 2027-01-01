@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { fireEvent, render, screen } from '@testing-library/react';
-import '@testing-library/jest-dom';
 import { Tabs as RankingGroup } from '@ui-sdk/react/tabs';
 import { SelectedRankedRows, SelectedRankingTabs } from '../Rankings';
 import { useRankings } from '../shared';
@@ -18,7 +17,7 @@ const data = {
 };
 
 test('keeps tied Rising stars ranks after filtering and opens the selected profile', () => {
-  const onSelect = jest.fn();
+  const onSelect = vi.fn();
   function Results({ search }: { search: string }) {
     const { filtered } = useRankings(data, 'rising', search);
     return <SelectedRankedRows rows={filtered} data={data} scope="rising" onSelect={onSelect} start={1} total={filtered.length} />;
@@ -39,7 +38,7 @@ test('uses laurels for the podium and fits the open garland to the published ran
   const rows = [1, 2, 3, 4, 10, 100, 1000, 20143].map(rank => ({
     name: `Solver ${rank}`, rank, score: 1, unit: 'puzzles',
   }));
-  render(<SelectedRankedRows data={data} scope="top" rows={rows} onSelect={jest.fn()} start={1} total={20143} />);
+  render(<SelectedRankedRows data={data} scope="top" rows={rows} onSelect={vi.fn()} start={1} total={20143} />);
   const wreaths = screen.getAllByRole('listitem').map(row => {
     const art = row.querySelector('.flow-rank-wreath');
     expect(art).toHaveAttribute('aria-hidden', 'true');
@@ -54,7 +53,7 @@ test('shows archived ranks and scores without old monthly changes', () => {
     { name: 'Ada', rank: 1, score: 1, unit: 'puzzles', rankChange: null },
     { name: 'Morgan', rank: 2, score: 4, unit: 'puzzles', rankChange: -2 },
   ];
-  render(<SelectedRankedRows rows={rows} data={data} scope="top" onSelect={jest.fn()} start={1} total={2} />);
+  render(<SelectedRankedRows rows={rows} data={data} scope="top" onSelect={vi.fn()} start={1} total={2} />);
   expect(screen.getByRole('button', { name: 'Open profile for Ada, rank 1, 1 puzzle' })).toBeVisible();
   expect(screen.getByRole('button', { name: 'Open profile for Morgan, rank 2, 4 puzzles' })).not.toHaveTextContent('−2');
   expect(screen.getByRole('button', { name: /Open profile for Morgan/ })).toHaveAccessibleDescription('Last seen Sep 2026');
@@ -62,7 +61,7 @@ test('shows archived ranks and scores without old monthly changes', () => {
 
 test('arrow, Home, and End keys change the selected ranking and move focus', () => {
   const previousScroll = HTMLElement.prototype.scrollIntoView;
-  HTMLElement.prototype.scrollIntoView = jest.fn();
+  HTMLElement.prototype.scrollIntoView = vi.fn();
   function Tabs() {
     const [scope, setScope] = useState('top');
     return <RankingGroup value={scope} onValueChange={(value) => value && setScope(value)}><SelectedRankingTabs /></RankingGroup>;

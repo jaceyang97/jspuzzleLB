@@ -1,10 +1,9 @@
 import React from 'react';
-import '@testing-library/jest-dom';
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import PuzzleNavigation from '../PuzzleNavigation';
 import { trackOnce } from '../../../../utils/analytics';
 
-jest.mock('../../../../utils/analytics', () => ({ trackOnce: jest.fn() }));
+vi.mock('../../../../utils/analytics', () => ({ trackOnce: vi.fn() }));
 
 const rect = (left: number, top: number, width: number, height: number): DOMRect => ({
   x: left, y: top, left, top, width, height, right: left + width, bottom: top + height,
@@ -18,22 +17,22 @@ describe('PuzzleNavigation', () => {
   let contentHeight = 400;
 
   beforeEach(() => {
-    jest.clearAllMocks();
+    vi.clearAllMocks();
     anchor = rect(180, 20, 60, 28);
     contentHeight = 400;
     Object.defineProperty(window, 'innerWidth', { configurable: true, writable: true, value: 1000 });
     Object.defineProperty(window, 'innerHeight', { configurable: true, writable: true, value: 700 });
-    jest.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function (this: HTMLElement) {
+    vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function (this: HTMLElement) {
       return this.classList.contains('intro-button') ? anchor : rect(0, 0, Math.min(440, window.innerWidth - 24), Math.min(contentHeight, Math.max(anchor.top - 20, window.innerHeight - anchor.bottom - 20)));
     });
-    jest.spyOn(HTMLElement.prototype, 'scrollHeight', 'get').mockImplementation(function (this: HTMLElement) {
+    vi.spyOn(HTMLElement.prototype, 'scrollHeight', 'get').mockImplementation(function (this: HTMLElement) {
       return this.classList.contains('intro-tooltip') ? contentHeight : 0;
     });
   });
 
   afterEach(() => {
-    jest.restoreAllMocks();
-    jest.useRealTimers();
+    vi.restoreAllMocks();
+    vi.useRealTimers();
     window.innerWidth = originalWidth;
     window.innerHeight = originalHeight;
   });
@@ -83,7 +82,7 @@ describe('PuzzleNavigation', () => {
 
   test('Tab and Shift+Tab follow INTRO, the dialog, and CURRENT PUZZLE in both directions', () => {
     const focus = HTMLElement.prototype.focus;
-    jest.spyOn(HTMLElement.prototype, 'focus').mockImplementation(function (this: HTMLElement) {
+    vi.spyOn(HTMLElement.prototype, 'focus').mockImplementation(function (this: HTMLElement) {
       // Browsers cannot focus the portal while its first measurement is hidden.
       if (this.style.visibility !== 'hidden') focus.call(this);
     });
@@ -137,19 +136,19 @@ describe('PuzzleNavigation', () => {
   });
 
   test('keeps the introduction open while crossing the hover gap and permits another visit', () => {
-    jest.useFakeTimers();
+    vi.useFakeTimers();
     render(<PuzzleNavigation />);
     const intro = screen.getByRole('button', { name: 'INTRO' });
     fireEvent.pointerEnter(intro, { pointerType: 'mouse' });
     const dialog = screen.getByRole('dialog');
     fireEvent.pointerLeave(intro, { relatedTarget: document.body });
-    act(() => jest.advanceTimersByTime(50));
+    act(() => vi.advanceTimersByTime(50));
     fireEvent.pointerEnter(dialog, { pointerType: 'mouse' });
-    act(() => jest.advanceTimersByTime(200));
+    act(() => vi.advanceTimersByTime(200));
     expect(dialog).toBeVisible();
     fireEvent.pointerLeave(dialog, { relatedTarget: document.body, pointerType: 'mouse' });
     fireEvent.pointerMove(document.body, { pointerType: 'mouse', clientX: 990, clientY: 690 });
-    act(() => jest.advanceTimersByTime(150));
+    act(() => vi.advanceTimersByTime(150));
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     fireEvent.pointerEnter(intro, { pointerType: 'mouse' });
     expect(screen.getByRole('dialog')).toBeVisible();

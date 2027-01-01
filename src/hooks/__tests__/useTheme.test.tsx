@@ -1,4 +1,3 @@
-import '@testing-library/jest-dom';
 import { act, renderHook } from '@testing-library/react';
 import { useTheme } from '../useTheme';
 
@@ -7,7 +6,7 @@ interface TransitionStub {
   ready: Promise<void>;
   updateCallbackDone: Promise<void>;
   finished: Promise<void>;
-  skipTransition: jest.Mock;
+  skipTransition: ReturnType<typeof vi.fn>;
   finish: () => void;
 }
 
@@ -24,7 +23,7 @@ describe('useTheme', () => {
   };
 
   beforeEach(() => {
-    jest.useFakeTimers();
+    vi.useFakeTimers();
     systemDark = false;
     reducedMotion = false;
     listeners.clear();
@@ -32,7 +31,7 @@ describe('useTheme', () => {
     document.documentElement.removeAttribute('data-theme');
     document.documentElement.removeAttribute('data-theme-transition');
     Object.defineProperty(window, 'innerWidth', { configurable: true, writable: true, value: 1200 });
-    window.matchMedia = jest.fn((query: string) => ({
+    window.matchMedia = vi.fn((query: string) => ({
       get matches() { return query.includes('reduced-motion') ? reducedMotion : systemDark; },
       media: query,
       onchange: null,
@@ -41,13 +40,13 @@ describe('useTheme', () => {
         listeners.get(query)!.add(listener);
       },
       removeEventListener: (_name: string, listener: (event: MediaQueryListEvent) => void) => listeners.get(query)?.delete(listener),
-      addListener: jest.fn(), removeListener: jest.fn(), dispatchEvent: jest.fn(),
+      addListener: vi.fn(), removeListener: vi.fn(), dispatchEvent: vi.fn(),
     } as unknown as MediaQueryList));
   });
 
   afterEach(() => {
-    jest.restoreAllMocks();
-    jest.useRealTimers();
+    vi.restoreAllMocks();
+    vi.useRealTimers();
     window.matchMedia = originalMatchMedia;
     window.innerWidth = originalWidth;
     delete transitionDocument.startViewTransition;
@@ -87,8 +86,8 @@ describe('useTheme', () => {
   });
 
   test('storage failures do not break toggling or let the system override a manual choice', () => {
-    jest.spyOn(Storage.prototype, 'getItem').mockImplementation(() => { throw new Error('Storage blocked'); });
-    jest.spyOn(Storage.prototype, 'setItem').mockImplementation(() => { throw new Error('Storage blocked'); });
+    vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => { throw new Error('Storage blocked'); });
+    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => { throw new Error('Storage blocked'); });
     const { result } = renderHook(useTheme);
     act(() => result.current.toggleTheme());
     expect(result.current.theme).toBe('dark');
@@ -98,10 +97,10 @@ describe('useTheme', () => {
 
   test('an older View Transition callback cannot undo the latest rapid toggle', async () => {
     const transitions: TransitionStub[] = [];
-    transitionDocument.startViewTransition = jest.fn((update: () => void) => {
+    transitionDocument.startViewTransition = vi.fn((update: () => void) => {
       let finish!: () => void;
       const transition = { update, ready: Promise.resolve(), updateCallbackDone: Promise.resolve(),
-        finished: new Promise<void>((resolve) => { finish = resolve; }), skipTransition: jest.fn(), finish: () => finish() };
+        finished: new Promise<void>((resolve) => { finish = resolve; }), skipTransition: vi.fn(), finish: () => finish() };
       transitions.push(transition);
       return transition;
     });
@@ -118,18 +117,18 @@ describe('useTheme', () => {
   });
 
   test('falls back when capture throws and removes the temporary transition marker', () => {
-    transitionDocument.startViewTransition = jest.fn(() => { throw new Error('Capture unavailable'); });
+    transitionDocument.startViewTransition = vi.fn(() => { throw new Error('Capture unavailable'); });
     const { result } = renderHook(useTheme);
     act(() => result.current.toggleTheme());
     expect(result.current.theme).toBe('dark');
     expect(document.documentElement).toHaveAttribute('data-theme-transition', 'fallback');
-    act(() => jest.advanceTimersByTime(350));
+    act(() => vi.advanceTimersByTime(350));
     expect(document.documentElement).not.toHaveAttribute('data-theme-transition');
   });
 
   test('reduced motion switches immediately without a page capture', () => {
     reducedMotion = true;
-    transitionDocument.startViewTransition = jest.fn();
+    transitionDocument.startViewTransition = vi.fn();
     const { result } = renderHook(useTheme);
     act(() => result.current.toggleTheme());
     expect(result.current.theme).toBe('dark');
@@ -139,11 +138,11 @@ describe('useTheme', () => {
 
   test('unmount cancels an unfinished capture and prevents its callback from changing the page', () => {
     let update!: () => void;
-    const skipTransition = jest.fn();
-    transitionDocument.startViewTransition = jest.fn((callback: () => void) => {
+    const skipTransition = vi.fn();
+    transitionDocument.startViewTransition = vi.fn((callback: () => void) => {
       update = callback;
       return { update, ready: Promise.resolve(), updateCallbackDone: Promise.resolve(),
-        finished: new Promise<void>(() => undefined), skipTransition, finish: jest.fn() };
+        finished: new Promise<void>(() => undefined), skipTransition, finish: vi.fn() };
     });
     const { result, unmount } = renderHook(useTheme);
     act(() => result.current.toggleTheme());

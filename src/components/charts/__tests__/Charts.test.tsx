@@ -1,11 +1,10 @@
 import React from 'react';
-import '@testing-library/jest-dom';
 import { render, screen } from '@testing-library/react';
 import { MonthlyParticipationChart, SolversGrowthBody } from '../Charts';
 
-jest.mock('recharts', () => ({
-  ...jest.requireActual('recharts'),
-  ResponsiveContainer: () => null,
+vi.mock(import('recharts'), async importOriginal => ({
+  ...await importOriginal(),
+  ResponsiveContainer: React.forwardRef(() => null),
 }));
 
 test('shows the final recorded month regardless of the visitor’s clock', () => {

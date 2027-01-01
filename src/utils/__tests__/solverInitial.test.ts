@@ -17,17 +17,17 @@ describe('Unicode solver initials', () => {
     expect(solverInitial(name)).toBe(expected);
   });
 
-  test('older browsers retain simple initials and use an intact placeholder for complex ones', () => {
+  test('older browsers retain simple initials and use an intact placeholder for complex ones', async () => {
     const original = Intl.Segmenter;
     try {
       Object.defineProperty(Intl, 'Segmenter', { configurable: true, value: undefined });
-      jest.isolateModules(() => {
-        const fallback = require('../solverInitial').solverInitial;
-        expect(fallback('ada')).toBe('A');
-        expect(fallback('👩🏽‍💻 Solver')).toBe('?');
-        expect(fallback('e\u0301loïse')).toBe('?');
-      });
+      vi.resetModules();
+      const { solverInitial: fallback } = await import('../solverInitial');
+      expect(fallback('ada')).toBe('A');
+      expect(fallback('👩🏽‍💻 Solver')).toBe('?');
+      expect(fallback('e\u0301loïse')).toBe('?');
     } finally {
+      vi.resetModules();
       Object.defineProperty(Intl, 'Segmenter', { configurable: true, value: original });
     }
   });

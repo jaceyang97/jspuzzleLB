@@ -1,5 +1,4 @@
 import React from 'react';
-import '@testing-library/jest-dom';
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import ParetoChart, { articleParetoData, ParetoDataset, ParetoRow } from '../ParetoChart';
 
@@ -74,7 +73,7 @@ test('keyboard navigation visits distinct results, preserves selection across ax
 });
 
 test('tap selects the nearest point and hiding a selected sparse rule returns to our choice', () => {
-  const rect = jest.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue({
+  const rect = vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue({
     x: 0, y: 0, left: 0, top: 0, right: 600, bottom: 350, width: 600, height: 350, toJSON: () => ({}),
   });
   try {

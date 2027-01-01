@@ -2,23 +2,23 @@ import { act, fireEvent, renderHook } from '@testing-library/react';
 import createElevatorSound from '../elevatorSound';
 import useElevator from '../useElevator';
 
-jest.mock('../elevatorSound', () => ({ __esModule: true, default: jest.fn() }));
+vi.mock('../elevatorSound', () => ({ default: vi.fn() }));
 
 const originalMatchMedia = window.matchMedia;
 const createMotionPreference = matches => ({
   matches,
-  addEventListener: jest.fn(),
-  removeEventListener: jest.fn(),
+  addEventListener: vi.fn(),
+  removeEventListener: vi.fn(),
 });
 
 afterEach(() => {
   window.matchMedia = originalMatchMedia;
-  jest.resetAllMocks();
+  vi.resetAllMocks();
 });
 
 test('reduced motion goes to the top without starting a ride or audio', () => {
-  window.matchMedia = jest.fn(() => createMotionPreference(true));
-  const arrive = jest.fn();
+  window.matchMedia = vi.fn(() => createMotionPreference(true));
+  const arrive = vi.fn();
   const { result } = renderHook(() => useElevator(arrive));
 
   act(() => result.current.elevate());
@@ -30,14 +30,14 @@ test('reduced motion goes to the top without starting a ride or audio', () => {
 
 test('Escape cancels pending audio and removes ride listeners', async () => {
   const preference = createMotionPreference(false);
-  window.matchMedia = jest.fn(() => preference);
+  window.matchMedia = vi.fn(() => preference);
   let finishLoading;
   const sound = {
-    start: jest.fn(() => new Promise(resolve => { finishLoading = resolve; })),
-    stop: jest.fn(),
+    start: vi.fn(() => new Promise(resolve => { finishLoading = resolve; })),
+    stop: vi.fn(),
   };
   createElevatorSound.mockReturnValue(sound);
-  const arrive = jest.fn();
+  const arrive = vi.fn();
   const { result } = renderHook(() => useElevator(arrive));
   act(() => result.current.elevate());
   expect(result.current.riding).toBe(true);

@@ -19,11 +19,11 @@
   "scripts": {
     "start": "vite",
     "build": "npm run typecheck && vite build",
-    "test": "jest",
+    "test": "vitest run",
     "test:api": "node --test tests/api/feedback.test.cjs",
     "typecheck": "tsc --noEmit",
     "lint:ui-sdk": "node scripts/check-ui-sdk.cjs",
-    "check": "npm run lint:ui-sdk && npm run build && npm test -- --runInBand && npm run test:api"
+    "check": "npm run lint:ui-sdk && npm run build && npm test && npm run test:api"
   },
   "browserslist": {
     "production": [
@@ -38,22 +38,16 @@
     ]
   },
   "devDependencies": {
-    "@testing-library/dom": "^10.4.0",
-    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
-    "@types/jest": "^30.0.0",
     "@types/node": "^22.0.0",
     "typescript": "~5.9.3",
     "vite": "^7.3.8",
     "@vitejs/plugin-react": "^5.2.0",
-    "jest": "^30.5.2",
-    "babel-jest": "^30.5.2",
-    "jest-environment-jsdom": "^30.5.2",
-    "@babel/core": "^7.28.0",
-    "@babel/preset-env": "^7.28.0",
-    "@babel/preset-typescript": "^7.28.0",
-    "@babel/preset-react": "^7.28.0"
+    "vitest": "^5.1.2",
+    "jsdom": "^28.1.0"
   }
 }
