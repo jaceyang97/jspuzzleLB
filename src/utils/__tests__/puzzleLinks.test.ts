@@ -1,15 +1,10 @@
-import { CURRENT_PUZZLE_URL, solverPlacementUrl } from '../puzzleLinks';
+import { solverPlacementUrl } from '../puzzleLinks';
 
 const solution = 'https://www.janestreet.com/puzzles/it-s-a-metric-too-solution/';
 
 test('targets the solver on the solution page and keeps a solver-list anchor fallback', () => {
   expect(solverPlacementUrl(solution, 'Calvin Pozderac')).toBe(
     `${solution}#correct-submissions-from:~:text=Calvin%20Pozderac`);
-});
-
-test('uses the current puzzle when no solution has been published', () => {
-  expect(solverPlacementUrl('', 'Ada Lovelace')).toBe(
-    `${CURRENT_PUZZLE_URL}#correct-submissions-from:~:text=Ada%20Lovelace`);
 });
 
 test.each([

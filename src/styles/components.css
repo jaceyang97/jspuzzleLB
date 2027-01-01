@@ -110,8 +110,6 @@
   }
 }
 
-/* Data date & credits */
-
 /* Intro tooltip */
 /* Materializes from its trigger: scale + fade from the top-left
    anchor rather than a hard display toggle */
@@ -205,217 +203,7 @@
   }
 }
 
-/* Stats cards */
-
-/* Static statistics. */
-
-/* Section headers */
-
-/* Search input */
-
-/* Filled search field, borderless until focus */
-
-/* Tables */
-
-.leaderboard-table.mini {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 13px;
-  table-layout: fixed;
-  display: table;
-  flex: 0 0 auto;
-}
-
-.leaderboard-table.mini th,
-.leaderboard-table.mini td {
-  padding: 10px 12px;
-  text-align: left;
-  border-bottom: 1px solid var(--border-secondary);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  font-variant-numeric: tabular-nums;
-}
-
-/* Rows scroll beneath the translucent table header. */
-.leaderboard-table.mini th {
-  background-color: var(--material-chrome);
-  -webkit-backdrop-filter: var(--material-blur-thin);
-  backdrop-filter: var(--material-blur-thin);
-  font-weight: 600;
-  color: var(--text-primary);
-  font-size: 12px;
-  letter-spacing: 0.01em;
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  padding: 10px 12px;
-  border-bottom: 1px solid var(--border-primary);
-}
-
-.leaderboard-table.mini tr {
-  transition: background-color 0.15s ease;
-}
-
-.leaderboard-table.mini tr:nth-child(even) {
-  background-color: var(--table-row-even);
-}
-
-/* Hover wins on both odd and even rows. The combined
-   :nth-child(even):hover selector has higher specificity than
-   :nth-child(even) alone, so the alternate-row tint can't override it. */
-@media (hover: hover) and (pointer: fine) {
-  .leaderboard-table.mini tr:hover,
-  .leaderboard-table.mini tr:nth-child(even):hover {
-    background-color: var(--bg-hover-strong);
-  }
-}
-
-/* Header cells hosting a tooltip must not clip it (the ± column) */
-
-/* Rank movement vs. last month (Top Solvers "Change" column) */
-.rank-change {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 1px;
-  font-size: 12px;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-}
-
-.rank-change.up { color: var(--rank-up); }
-.rank-change.down { color: var(--danger); }
-.rank-change.same { color: var(--text-muted); font-weight: 400; }
-
-.rank-change.new {
-  color: var(--accent-primary);
-  font-size: 10px;
-  letter-spacing: 0.06em;
-}
-
-/* Column widths */
-.leaderboard-table.mini th:first-child,
-.leaderboard-table.mini td:first-child { width: 10%; }
-.leaderboard-table.mini th:nth-child(2),
-.leaderboard-table.mini td:nth-child(2) { width: 55%; }
-.leaderboard-table.mini th:nth-child(3),
-.leaderboard-table.mini td:nth-child(3) { width: 15%; }
-.leaderboard-table.mini th:nth-child(4),
-.leaderboard-table.mini td:nth-child(4) { width: 20%; }
-
-/* Rising Stars specific column widths */
-.rising-stars-column .leaderboard-table.mini th:first-child,
-.rising-stars-column .leaderboard-table.mini td:first-child { width: 65%; }
-.rising-stars-column .leaderboard-table.mini th:nth-child(2),
-.rising-stars-column .leaderboard-table.mini td:nth-child(2) { width: 35%; }
-
-/* Puzzle table */
-.puzzle-table-container {
-  flex: 1;
-  overflow-y: auto;
-  margin-top: 5px;
-  max-height: calc(100% - 40px);
-  scrollbar-width: thin;
-  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
-}
-
-.puzzle-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 12px;
-  height: auto;
-}
-
-.puzzle-table th,
-.puzzle-table td {
-  padding: 6px 8px;
-  text-align: left;
-  border-bottom: 1px solid var(--border-secondary);
-  height: 18px;
-  line-height: 18px;
-}
-
-.puzzle-table th {
-  background-color: var(--material-chrome);
-  -webkit-backdrop-filter: var(--material-blur-thin);
-  backdrop-filter: var(--material-blur-thin);
-  font-weight: 600;
-  color: var(--text-primary);
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  box-shadow: 0 1px 0 var(--border-primary);
-  height: 24px;
-}
-
-.puzzle-table tr {
-  transition: background-color 0.15s ease;
-}
-
-.puzzle-table tr:nth-child(even) {
-  background-color: var(--table-row-even);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .puzzle-table tr:hover,
-  .puzzle-table tr:nth-child(even):hover {
-    background-color: var(--bg-hover-strong);
-  }
-}
-
-.puzzle-link-table {
-  color: var(--accent-primary);
-  text-decoration: none;
-  transition: color 0.2s ease;
-  display: block;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  max-width: 100%;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .puzzle-link-table:hover {
-    color: var(--accent-primary-hover);
-    text-decoration: underline;
-  }
-}
-
-.puzzle-table td:last-child {
-  text-align: right;
-  font-weight: 500;
-  color: var(--text-primary);
-  width: 80px;
-  font-variant-numeric: tabular-nums;
-}
-
-/* Solver distribution chart */
-
-.legend-item {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  cursor: help;
-}
-
 /* Charts */
-.charts-container {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  margin-top: 6px;
-  height: calc(100% - 50px);
-  max-height: calc(100vh - 150px);
-}
-
-.charts-dashboard {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  gap: 12px;
-  justify-content: space-between;
-}
 
 .chart-container.mini {
   flex: 1;
@@ -466,8 +254,6 @@ h2.ui-tooltip-anchor,
 h3.ui-tooltip-anchor {
   display: block;
 }
-/* The heading itself must not clip the tooltip; ellipsis moved to the
-   inner text span above */
 .growth-chart-tabs h3.ui-tooltip-anchor {
   overflow: visible;
 }
@@ -512,8 +298,6 @@ h3.ui-tooltip-anchor {
   transition: opacity 0.15s var(--ease-out), transform 0.15s var(--ease-out),
     visibility 0s;
 }
-
-/* Adjacent tooltips (one already open, or just closed) skip the animation */
 .ui-tooltip[data-instant] {
   transition: none;
 }
@@ -540,97 +324,30 @@ h3.ui-tooltip-anchor {
   border-color: transparent transparent var(--tooltip-bg);
 }
 
-/* Skeleton loading
-   Renders the dashboard shell immediately with shimmering
-   placeholder blocks, so the page paints fast while data loads. */
-
-.skeleton-chart {
-  height: 100%;
-  width: 100%;
-  flex: 1;
-  min-height: 140px;
-  margin-bottom: 8px;
-}
-
-.skeleton-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
 /* Responsive component overrides */
 
 @media (max-width: 768px) {
   .js-nav-link { display: none; }
   .theme-toggle { display: none; }
-  
-  /* Section header */
-  
-  /* Distribution chart */
-  .legend-item { gap: 4px; }
-  
-  /* Stats cards */
-  
-  /* Stats-charts column specific styling */
-  
-  /* Tables */
-  .leaderboard-table.mini { font-size: 12px; min-width: 100%; }
-  .leaderboard-table.mini th,
-  .leaderboard-table.mini td { padding: 10px 6px; }
-  
+
   /* Charts container */
-  .charts-container { 
-    height: auto; 
-    max-height: none; 
-    min-height: 280px;
-    position: relative;
-    z-index: 1;
-  }
-  .charts-dashboard { gap: 8px; }
-  .chart-container.mini { 
-    min-height: 140px; 
-    padding: 8px; 
+  .chart-container.mini {
+    min-height: 140px;
+    padding: 8px;
     margin-bottom: 6px;
     position: relative;
     z-index: 1;
     background-color: var(--bg-tertiary);
   }
   .chart-container.mini h3 { font-size: 12px; margin-bottom: 4px; }
-  
-  /* Ensure proper stacking */
-  
-  /* Puzzle table - show ~5 rows with scroll */
-  .puzzle-table-container {
-    max-height: 180px;
-    overflow-y: auto;
-  }
-  .puzzle-table { font-size: 11px; }
-  .puzzle-table th, .puzzle-table td { padding: 6px 4px; }
-  
-  /* Intro tooltip - hide on mobile for better UX */
+
   .intro-container { display: none; }
 }
 
 @media (max-width: 480px) {
   .js-nav-link { display: none; }
   .theme-toggle { display: none; }
-  
-  /* Stats cards - keep side by side */
-  
-  /* Tables - limit height and make scrollable */
-  .leaderboard-table.mini { font-size: 11px; }
-  .leaderboard-table.mini th,
-  .leaderboard-table.mini td { padding: 8px 4px; }
-  
-  /* Column width adjustments for small screens */
-  .leaderboard-table.mini th:first-child,
-  .leaderboard-table.mini td:first-child { width: 40px; min-width: 40px; }
-  .leaderboard-table.mini th:nth-child(3),
-  .leaderboard-table.mini td:nth-child(3) { width: 50px; min-width: 50px; }
-  .leaderboard-table.mini th:nth-child(4),
-  .leaderboard-table.mini td:nth-child(4) { width: 70px; min-width: 70px; }
-  
-  /* Chart adjustments */
+
   .chart-container.mini { min-height: 140px; }
   .chart-container.mini h3 { font-size: 11px; }
   .ui-tooltip {
@@ -641,104 +358,11 @@ h3.ui-tooltip-anchor {
   .ui-tooltip.rich {
     min-width: 180px;
   }
-  
-  /* Puzzle table - show ~5 rows with scroll */
-  .puzzle-table-container {
-    max-height: 160px;
-    overflow-y: auto;
-  }
-  .puzzle-table { font-size: 10px; }
-  .puzzle-table th, .puzzle-table td { padding: 5px 3px; height: 16px; line-height: 16px; }
-  .puzzle-table th { height: 20px; }
-  
-  /* Distribution chart */
+
 }
-
-/* Pulsing animation for "Ongoing" indicator in Solvers Growth chart */
-
-/* CLICKABLE ROW. Entire <tr> opens the solver profile.
-   Larger click target than just the name text. */
-
-/* SOLVER PROFILE MODAL. Compact profile card */
-/* Modal task: dim + blur the scrim to push the dashboard back.
-   Enter/exit are transitions (not keyframes) so rapid open/close
-   retargets smoothly instead of restarting; the exit retraces the
-   entry path, just faster (asymmetric timing). */
-.solver-modal {
-  position: relative;
-  background-color: var(--bg-secondary);
-  border-radius: 18px;
-  width: min(420px, 100%);
-  max-height: 80vh;
-  display: flex;
-  flex-direction: column;
-  box-shadow: var(--shadow-modal);
-  overflow: hidden;
-  outline: none;
-  transform: translateY(14px) scale(0.96);
-  opacity: 0;
-  transition: transform 0.2s var(--ease-out), opacity 0.2s var(--ease-out); /* exit */
-}
-
-/* Sheet grab handle. Visible only in bottom-sheet mode */
-
-/* On small screens the profile becomes a bottom sheet: it enters up from
-   the bottom edge, exits back down the same path, and can be flicked away
-   (drag logic in SolverProfileModal). */
-@media (max-width: 640px) {
-  .solver-modal {
-    width: 100%;
-    max-height: 88vh;
-    border-radius: 18px 18px 0 0;
-    opacity: 1; /* the sheet slides rather than fades */
-    transform: translateY(100%);
-  }
-}
-/* Right-align the close tooltip so the modal's overflow doesn't clip it */
-
-/* Profile-card identity: avatar centered, name and meta below */
-
-/* Two statistics share a centered row. */
-.solver-stat-info {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 13px;
-  height: 13px;
-  margin-left: 5px;
-  font-size: 9px;
-  font-weight: 700;
-  font-style: normal;
-  font-family: inherit;
-  line-height: 1;
-  color: var(--text-tertiary);
-  background-color: var(--bg-secondary);
-  border: 1px solid var(--border-secondary);
-  border-radius: 50%;
-  cursor: help;
-  letter-spacing: 0;
-  text-transform: none;
-  vertical-align: middle;
-  transition: color 0.15s ease, border-color 0.15s ease;
-}
-@media (hover: hover) and (pointer: fine) {
-  .solver-stat-info:hover {
-    color: var(--text-primary);
-    border-color: var(--border-primary);
-  }
-}
-.solver-stat {
-  text-align: center;
-  padding: 8px 6px;
-  border-radius: 8px;
-  background-color: var(--bg-tertiary);
-}
-
-/* Growth chart tabs. */
 .growth-chart-tabs {
   position: relative;
 }
-/* Tabs wrap below the heading on narrow panels. */
 .growth-chart-tabs h3 {
   margin: 0;
   font-size: 13px;
@@ -753,12 +377,6 @@ h3.ui-tooltip-anchor {
   max-width: 100%;
   min-width: 0;
 }
-.growth-tab-panel {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  min-height: 0;
-}
 .growth-chart-body {
   flex: 1;
   display: flex;
@@ -766,9 +384,6 @@ h3.ui-tooltip-anchor {
   min-height: 0;
   position: relative;
 }
-/* Inline toolbar above the chart body content (used by the YoY tab for the
-   Recent / All years toggle). Sits in normal flow so it never overlaps the
-   tab strip above. */
 
 /* Accessibility preferences
    Reduced motion ≠ no feedback: keep opacity fades,
@@ -779,21 +394,8 @@ h3.ui-tooltip-anchor {
   .theme-toggle:active,
   .theme-toggle:hover svg,
   .js-nav-link:active,
-  .banner-dismiss:active,
   .intro-container:active .intro-button {
     transform: none;
-  }
-
-  /* Modal/sheet: cross-fade in place instead of translating */
-  .solver-modal {
-    transform: none;
-    opacity: 0;
-    transition: opacity 0.2s ease;
-  }
-  @media (max-width: 640px) {
-    .solver-modal {
-      opacity: 0;
-    }
   }
 
   /* Tooltips fade without the materialize movement */
@@ -807,28 +409,10 @@ h3.ui-tooltip-anchor {
   .intro-container:focus-within .intro-tooltip {
     transform: none;
   }
-
-  .banner-more-tooltip,
-  .banner-more:hover .banner-more-tooltip,
-  .banner-more:focus-within .banner-more-tooltip {
-    transform: translateX(-50%);
-  }
 }
 
 /* Frostier, solid chrome when translucency is unwelcome */
 @media (prefers-reduced-transparency: reduce) {
-  .dashboard-header {
-    background-color: var(--bg-secondary);
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-  }
-
-  .leaderboard-table.mini th,
-  .puzzle-table th {
-    background-color: var(--bg-tertiary);
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-  }
 
   .ui-tooltip {
     -webkit-backdrop-filter: none;
@@ -841,13 +425,10 @@ h3.ui-tooltip-anchor {
   :root {
     --border-primary: rgba(0, 0, 0, 0.4);
     --border-secondary: rgba(0, 0, 0, 0.3);
-    --border-light: rgba(0, 0, 0, 0.45);
   }
 
   [data-theme="dark"] {
     --border-primary: rgba(255, 255, 255, 0.45);
     --border-secondary: rgba(255, 255, 255, 0.35);
-    --border-light: rgba(255, 255, 255, 0.5);
   }
 }
-

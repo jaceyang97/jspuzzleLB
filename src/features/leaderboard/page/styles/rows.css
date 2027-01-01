@@ -1,6 +1,6 @@
 .central-flow .flow-scope .lab-tabs { gap: 24px; }
 .central-flow .flow-scope .lab-tabs button { font-weight: 500; }
-.central-flow { --flow-tools-height: 0px; --flow-name-base: clamp(28px, 3.1vw, 40px); --flow-rank-base: 32px; --flow-score-base: 28px; --flow-change-base: 16px; --flow-rank-gap: 10px; --flow-rank-offset: 0px; }
+.central-flow { --flow-tools-height: 0px; --flow-name-base: clamp(28px, 3.1vw, 40px); --flow-rank-base: 32px; --flow-score-base: 28px; }
 .flow-tools-row { display: contents; }
 .flow-tools-row > .flow-scope { grid-column: 1; grid-row: 1; position: sticky; top: 12px; z-index: var(--z-toolbar); min-width: 0; min-height: 48px; display: flex; align-items: center; background: var(--bg-secondary); }
 .central-flow .flow-tools-row .lab-search { grid-column: 3; grid-row: 1; position: sticky; top: 12px; z-index: var(--z-toolbar); width: 100%; max-width: none; background: var(--bg-secondary); }
@@ -31,11 +31,9 @@
   cursor: pointer;
 }
 .solver-option-name { overflow-wrap: anywhere; }
-.solver-option-rank, .solver-search-options small { color: var(--text-secondary); font-size: 12px; }
-.solver-option-rank { font-variant-numeric: tabular-nums; }
-.solver-search-options small { grid-column: 1 / -1; }
+.solver-option-rank { color: var(--text-secondary); font-size: 12px; font-variant-numeric: tabular-nums; }
 .solver-search-options [data-highlighted], .profile-year-options [data-highlighted] { background: var(--bg-hover); }
-.central-flow .flow-layout { grid-template-rows: 48px auto; row-gap: 20px; padding-top: 24px; }
+.central-flow .flow-layout { --grid-inset: 24px; --grid-toolbar: 48px; grid-template-rows: var(--grid-toolbar) auto; row-gap: 20px; padding-top: var(--grid-inset); }
 .central-flow .flow-primary { grid-column: 2; grid-row: 1 / 3; }
 .central-flow .flow-rail--left { grid-column: 1; grid-row: 2; }
 .central-flow .flow-rail--right { grid-column: 3; grid-row: 2; }
@@ -61,7 +59,7 @@
   }
 }
 .central-flow .flow-columns {
-  min-height: 48px;
+  min-height: var(--grid-toolbar);
   border-top: 0;
   background: var(--bg-primary);
   color: var(--text-tertiary);
@@ -79,13 +77,11 @@
   --flow-row-name-size: calc(var(--flow-name-base) * var(--flow-row-scale));
   --flow-row-rank-size: calc(var(--flow-rank-base) * var(--flow-row-scale));
   --flow-row-number-size: calc(var(--flow-score-base) * var(--flow-row-scale));
-  --flow-row-change-size: calc(var(--flow-change-base) * var(--flow-row-scale));
 }
 .central-flow .arena-row[data-rank='1'] { --flow-row-scale: 2; }
 .central-flow .arena-row[data-rank='2'] { --flow-row-scale: 1.4142135623730951; }
 .central-flow .arena-row[data-rank='3'] { --flow-row-scale: 1.1547005383792517; }
-.central-flow .arena-person { position: relative; padding-block: 24px; padding-inline: max(14px, calc(var(--flow-row-rank-size) * var(--flow-rank-digits) * .3 + var(--flow-row-change-size) * var(--flow-change-characters) * .6 + var(--flow-rank-gap) + var(--flow-rank-offset) + 12px - var(--arena-side) / 2)); }
-.central-flow .arena-person { container-type: inline-size; }
+.central-flow .arena-person { position: relative; padding: 24px 14px; container-type: inline-size; }
 /* Names shrink until their longest word fits on one line (.64em is a wide bold glyph).
    Podium rows also fit the longest word above them, so a lower rank never renders larger,
    but they never drop below a regular row unless their own word needs it. */
@@ -129,14 +125,26 @@
   .central-flow .arena-row[data-rank='1']:hover .flow-crown-sparkle { animation: flow-crown-glint 280ms ease-out 400ms both; }
 }
 .central-flow .flow-score strong { font-size: var(--flow-row-number-size); letter-spacing: 0; }
-.central-flow .flow-rank { display: flex; align-items: center; justify-content: center; font-size: var(--flow-row-rank-size); }
-.flow-rank-value { position: relative; display: inline-flex; align-items: center; }
-.flow-rank-number, .flow-rank-change, .flow-score strong { font-family: 'Geist Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; font-synthesis: none; }
+.central-flow .flow-rank { display: flex; align-items: center; justify-content: center; color: var(--text-primary); font-size: var(--flow-row-rank-size); }
+.flow-rank-value { position: relative; display: inline-flex; align-items: center; justify-content: center; flex: none; font-size: .82em; font-weight: 500; }
+.flow-rank-wreath { position: absolute; left: 50%; top: 50%; width: 100%; height: 100%; transform: translate(-50%, -50%); pointer-events: none; }
+.arena-row--leading .flow-rank-wreath { width: min(2.1em, var(--arena-side) - 2px); height: auto; aspect-ratio: 106 / 100; }
+
+/* The art and type scale together when the rank column narrows. */
+.flow-rank-value[data-wreath="lei-1"] { --wreath-size: 60; --wreath-view-width: 120; --rank-type: 25; }
+.flow-rank-value[data-wreath="lei-2"] { --wreath-size: 71; --wreath-view-width: 146; --rank-type: 25; }
+.flow-rank-value[data-wreath="lei-3"] { --wreath-size: 83; --wreath-view-width: 176; --rank-type: 24; }
+.flow-rank-value[data-wreath="lei-4"] { --wreath-size: 94; --wreath-view-width: 205; --rank-type: 22; }
+.flow-rank-value[data-wreath="lei-5"] { --wreath-size: 104; --wreath-view-width: 232; --rank-type: 21; }
+.flow-rank-value[data-wreath^="lei-"] {
+  --wreath-width: min(var(--wreath-size) * 1px, var(--arena-side) - 1px);
+  width: var(--wreath-width);
+  height: calc(var(--wreath-width) * 120 / var(--wreath-view-width));
+  font-size: calc(var(--wreath-width) * var(--rank-type) / var(--wreath-size));
+}
+.flow-rank-value[data-wreath^="lei-"] .flow-rank-number { position: relative; bottom: 4%; }
+.flow-rank-number, .flow-score strong { font-family: 'Geist Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; font-synthesis: none; }
 .flow-rank-number { display: block; text-align: center; }
-.flow-rank-change { position: absolute; inset-inline-start: calc(100% + var(--flow-rank-gap)); top: 50%; transform: translateY(-50%); width: max-content; color: var(--text-tertiary); font-size: var(--flow-row-change-size); font-weight: 400; line-height: 1.1; white-space: nowrap; text-align: start; }
-.flow-rank-change[data-direction='up'] { color: color-mix(in srgb, var(--rank-up) 75%, var(--text-primary)); }
-.flow-rank-change[data-direction='down'] { color: var(--danger); }
-.flow-rank-change[data-direction='new'] { color: var(--accent-primary); }
 .central-flow .flow-record-context { position: absolute; inset-inline: 0; top: calc(100% - 24px); min-height: 20px; font-size: 13px; line-height: 20px; opacity: 0; transition: opacity 120ms ease-out; }
 .central-flow .arena-row-target:focus-visible .flow-record-context { opacity: 1; transition: none; }
 @media (hover: hover) and (pointer: fine) {
@@ -157,18 +165,17 @@
   .central-flow .flow-ranking-tabs { justify-content: center; }
 }
 @media (max-width: 600px) {
-  .central-flow { --arena-side: 80px; --flow-name-base: 22px; --flow-rank-base: 24px; --flow-score-base: 22px; --flow-change-base: 14px; --flow-rank-gap: 8px; --flow-rank-offset: -10px; }
+  .central-flow { --arena-side: 80px; --flow-name-base: 22px; --flow-rank-base: 24px; --flow-score-base: 22px; }
   .central-flow .flow-primary[data-ranking='rising'] { --flow-score-column: 120px; }
-  .central-flow .flow-columns > span:first-child { padding-inline-end: 20px; }
-  .central-flow .arena-person { padding-block: 26px; }
+  .central-flow .arena-person { padding: 26px 8px; }
+  .arena-row--leading .flow-rank-wreath { width: min(2.15em, var(--arena-side) - 6px); }
   .flow-winner-crown { width: 44px; }
-  .central-flow .flow-rank { transform: translateX(var(--flow-rank-offset)); }
   .central-flow .flow-columns { font-size: 13px; }
   .central-flow .flow-record-context { top: calc(100% - 26px); font-size: 12px; }
   .central-flow .flow-scope .lab-tabs { gap: 20px; }
 }
 @media (max-width: 360px) {
-  .central-flow { --arena-side: 64px; --flow-name-base: 18px; --flow-rank-base: 20px; --flow-score-base: 18px; --flow-change-base: 12px; }
+  .central-flow { --arena-side: 64px; --flow-name-base: 18px; --flow-rank-base: 20px; --flow-score-base: 18px; }
   .central-flow .flow-primary[data-ranking='rising'] { --flow-score-column: 104px; }
 }
 @media (prefers-reduced-motion: reduce) {

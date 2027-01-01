@@ -36,9 +36,9 @@ export function Icon({ name, size = 20 }) {
 
 export function useRankings(data, scope, search) {
   const all = useMemo(() => {
-    if (scope === 'top') return data.topSolvers.map((item, index) => ({ ...item, rank: index + 1, score: item.puzzlesSolved, unit: 'puzzles', extra: item.lastSolve }));
-    if (scope === 'streaks') return data.longestStreaks.map((item, index) => ({ ...item, rank: index + 1, score: item.streakLength, unit: 'months', extra: item.endDate }));
-    return data.risingStars.map((item) => ({ ...item, score: `${Number((item.solveRate * 100).toFixed(1))}%`, unit: 'solve rate', extra: item.firstAppearance }));
+    if (scope === 'top') return data.topSolvers.map((item, index) => ({ ...item, rank: index + 1, score: item.puzzlesSolved, unit: 'puzzles' }));
+    if (scope === 'streaks') return data.longestStreaks.map((item, index) => ({ ...item, rank: index + 1, score: item.streakLength, unit: 'months' }));
+    return data.risingStars.map((item) => ({ ...item, score: `${Number((item.solveRate * 100).toFixed(1))}%`, unit: 'solve rate' }));
   }, [data, scope]);
   const query = solverSearchKey(search.trim());
   const searchKeys = useMemo(() => all.map(item => solverSearchKey(item.name)), [all]);
@@ -81,7 +81,7 @@ function HistoryRows({ placements, name, measure = false }) {
 }
 
 export function ProfileContent({ data, name, onClose }) {
-  const { puzzles, loading, error } = useRawPuzzleData(!!name);
+  const { puzzles, loading, error } = useRawPuzzleData();
   const saved = useSavedSolver();
   const [saveError, setSaveError] = useState(false);
   const [year, setYear] = useState('all');

@@ -1,4 +1,3 @@
-.leaderboard-header.lh--selected .current-puzzle-content { min-height: 56px; padding-block: 6px; }
 .central-flow .flow-scope { container: ranking-choices / inline-size; }
 
 @container ranking-choices (max-width: 290px) {
@@ -20,21 +19,14 @@
   .central-flow .flow-rail .selected-population > svg { width: 100%; height: 100%; aspect-ratio: auto; }
   .central-flow .flow-rail > .flow-trends { display: flex; min-height: 0; }
   .central-flow .flow-rail .flow-trends .chart-container.mini { display: flex; flex-direction: column; flex: 1; height: 100%; min-height: 0; }
-  .central-flow .flow-rail .flow-trends .trend-header { flex: none; min-height: 40px; margin: 0 0 var(--flow-card-gap); }
-  .central-flow .flow-rail .flow-trends .trend-view-select { height: 40px; min-height: 40px; }
-  .central-flow .flow-rail .flow-trends .growth-tab-panel, .central-flow .flow-rail .flow-trends .growth-chart-body { display: flex; flex-direction: column; flex: 1; min-height: 0; height: auto; }
+  .central-flow .flow-rail .flow-trends .growth-chart-body { display: flex; flex-direction: column; flex: 1; min-height: 0; height: auto; }
   .central-flow .flow-rail .flow-trends .chart-canvas { flex: 1; height: 0; min-height: 0; }
-  .central-flow .flow-rail .flow-trends .trend-summary { flex: none; min-height: 0; margin: 0 0 4px; }
-  .central-flow .flow-rail .flow-trends .trend-summary-value strong { font-size: 20px; }
-  .central-flow .flow-rail .flow-trends .trend-summary-context, .central-flow .flow-rail .flow-trends .trend-caption { display: none; }
   .central-flow .flow-rail .flow-puzzles .selected-puzzle-viewport { flex: 1; height: 0; min-height: 0; }
   .central-flow .flow-rail .flow-puzzles { gap: var(--flow-card-gap); }
   .central-flow .flow-layout[data-rail-density='compact'] .flow-rail { --flow-card-padding: 12px; --flow-card-gap: 8px; }
   .central-flow .flow-layout[data-rail-density='compact'] .selected-distribution-label { gap: 4px; font-size: 12px; }
   .central-flow .flow-layout[data-rail-density='compact'] .selected-distribution-label > span { font-size: 12px; }
   .central-flow .flow-layout[data-rail-density='compact'] .selected-distribution-count { font-size: 13px; }
-  .central-flow .flow-layout[data-rail-density='compact'] .flow-trends .trend-header { min-height: 36px; }
-  .central-flow .flow-layout[data-rail-density='compact'] .flow-trends .trend-view-select { min-height: 36px; height: 36px; }
 }
 
 .central-flow:has(.flow-layout[data-rail-layout='dialog']) { --flow-tools-height: 118px; }
@@ -53,13 +45,8 @@
   .central-flow .flow-rail .trend-composition-key dt { gap: 5px; font-size: 12px; }
   .central-flow .flow-rail .trend-composition-key i { width: 7px; height: 7px; }
   .central-flow .flow-rail .trend-composition-key dd { font-size: 18px; line-height: 24px; }
-  .leaderboard-header.lh--selected .lh-main { min-height: 128px; padding-block: 8px; gap: 8px 24px; }
-  .leaderboard-header.lh--selected .lh-logo { width: 64px; height: 64px; }
+  .leaderboard-header .lh-main { min-height: 128px; padding-block: 8px; gap: 8px 24px; }
   @container leaderboard-header (max-width: 1250px) {
-    .leaderboard-header.lh--selected .lh-main { min-height: 132px; padding-block: 8px; gap: 8px 20px; }
+    .leaderboard-header .lh-main { min-height: 132px; padding-block: 8px; gap: 8px 20px; }
   }
-}
-
-@container leaderboard-header (max-width: 600px) {
-  .leaderboard-header.lh--selected .current-puzzle-content { min-height: 0; padding-block: 4px; gap: 4px; }
 }

@@ -65,7 +65,7 @@ function PuzzleCount({ puzzle }) {
 function PuzzleRow({ puzzle, index, total }) {
   const [year, month] = puzzle.id.split('-');
   const date = MONTH_CODES[Number(month) - 1] ? `${MONTH_CODES[Number(month) - 1]} ${year}` : 'N/A';
-  const href = puzzle.solution_url ? puzzle.solution_url.replace('-solution', '-index') : 'https://www.janestreet.com/puzzles/current-puzzle/';
+  const href = puzzle.solution_url.replace('-solution', '-index');
   return <li className="selected-puzzle-entry" data-row-index={index} aria-posinset={index + 1} aria-setsize={total}>
     <div className="selected-puzzle-name"><a href={href} target="_blank" rel="noreferrer" title={puzzle.name}>{puzzle.name}</a></div>
     <span className="selected-puzzle-date">{date}</span>
@@ -73,7 +73,7 @@ function PuzzleRow({ puzzle, index, total }) {
   </li>;
 }
 
-export function PuzzlesCard({ rows, error, totalPuzzles, totalMonths, id }) {
+export function PuzzlesCard({ rows, totalPuzzles, totalMonths, id }) {
   const windowed = useInfiniteWindow({ count: rows.length, estimate: 44, batch: 20, fallbackHeight: 420 });
   const card = useRef(null);
   const idle = useRef(null);
@@ -96,7 +96,6 @@ export function PuzzlesCard({ rows, error, totalPuzzles, totalMonths, id }) {
   };
   return <section ref={card} id={id} tabIndex={id ? -1 : undefined} className="ladder-insight flow-card flow-puzzles selected-sidebar-card" aria-label="Most solved puzzles">
     <header className="selected-puzzles-header"><h2>Most solved puzzles</h2></header>
-    {error && <p className="flow-data-note" role="status">Showing summary data; full puzzle history could not load.</p>}
     <div className="selected-puzzle-table">
       <div className="selected-puzzle-columns" aria-hidden="true"><span>Puzzle</span><span>Month</span><span>Solvers</span></div>
       <div className="central-puzzle-viewport selected-puzzle-viewport" ref={windowed.viewport} onScroll={scroll} tabIndex={0} data-loaded={windowed.loaded} data-total={rows.length} role="region" aria-label="Puzzles ranked by solver count. Scroll to see all puzzles.">

@@ -13,3 +13,12 @@
   font-weight: 600;
   font-display: swap;
 }
+
+/* Same Caveat weight as the logo, subset to the farewell. */
+@font-face {
+  font-family: 'Caveat Farewell';
+  src: url('./farewell.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}

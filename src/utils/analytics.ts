@@ -88,14 +88,12 @@ const secondsBucket = (s: number): string => {
 
 /** Map a DOM node to the page region it lives in, for click context. */
 const AREA_SELECTORS: Array<[selector: string, area: string]> = [
-  ['.solver-modal', 'solver-modal'],
-  ['.dashboard-header', 'header'],
-  ['.new-solvers-banner', 'banner'],
-  ['.dashboard-footer', 'footer'],
-  ['.charts-container', 'charts'],
-  ['.top-solvers-column', 'top-solvers'],
-  ['.streaks-column', 'streaks'],
-  ['.rising-stars-column', 'rising-stars'],
+  ['.lab-profile-dialog', 'solver-modal'],
+  ['.archive-notice', 'banner'],
+  ['.leaderboard-header', 'header'],
+  ['.flow-trends', 'charts'],
+  ['.flow-rail', 'stats'],
+  ['.flow-primary', 'rankings'],
 ];
 
 const areaOf = (el: Element): string => {
@@ -140,9 +138,6 @@ const trackSessionStart = (): void => {
   });
 };
 
-/** Measure document and dashboard scrolling. Capture element scroll events
- * because they do not bubble.
- */
 const installScrollDepthTracking = (onDepth: (pct: number) => void): void => {
   const milestones = [25, 50, 75, 100];
   const reached = new Set<number>();
@@ -154,19 +149,13 @@ const installScrollDepthTracking = (onDepth: (pct: number) => void): void => {
     return Math.round(((el.scrollTop + el.clientHeight) / el.scrollHeight) * 100);
   };
 
-  const onScroll = (event: Event) => {
+  const onScroll = () => {
     if (rafPending) return;
     rafPending = true;
     requestAnimationFrame(() => {
       rafPending = false;
-      const target = event.target as Node;
-      let el: Element | null = null;
-      if (target === document || target === window as unknown as Node) {
-        el = document.scrollingElement;
-      } else if (target instanceof Element && target.classList.contains('dashboard-layout')) {
-        el = target;
-      }
-      if (!el) return; // Inner table scrolling has its own table_scroll event.
+      const el = document.scrollingElement;
+      if (!el) return;
       const pct = measure(el);
       onDepth(pct);
       for (const m of milestones) {
@@ -178,7 +167,7 @@ const installScrollDepthTracking = (onDepth: (pct: number) => void): void => {
     });
   };
 
-  document.addEventListener('scroll', onScroll, { capture: true, passive: true });
+  document.addEventListener('scroll', onScroll, { passive: true });
 };
 
 /**
@@ -258,13 +247,8 @@ const installOutboundClickTracking = (): void => {
   );
 };
 
-/**
- * Generic control usage: first click per distinct control per session.
- * Controls with dedicated events (theme toggle, chart tabs, banner dismiss,
- * table rows, links) are excluded to avoid double counting.
- */
 const installUiClickTracking = (): void => {
-  const EXCLUDED = '.theme-toggle, .banner-dismiss, tr, a';
+  const EXCLUDED = '.flow-theme-button, .arena-row-target, tr, a';
   let uiClicksSent = 0;
 
   document.addEventListener(
@@ -273,7 +257,7 @@ const installUiClickTracking = (): void => {
       if (uiClicksSent >= 20) return;
       const target = event.target as Element | null;
       const control = target?.closest?.(
-        'button, [role="button"], [role="tab"], input, .legend-item, .intro-button, .banner-more, .solver-stat-info'
+        'button, [role="button"], [role="tab"], input'
       );
       if (!control || control.closest(EXCLUDED)) return;
       const label = labelOf(control);
@@ -294,7 +278,7 @@ const installRageClickTracking = (): void => {
   document.addEventListener(
     'pointerdown',
     (event) => {
-      if (sends >= 2) return;
+      if (sends >= 2 || (event.target as Element)?.closest?.('.archive-farewell')) return;
       const now = performance.now();
       recent = recent.filter((c) => now - c.t < 900);
       recent.push({ t: now, x: event.clientX, y: event.clientY });

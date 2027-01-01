@@ -112,12 +112,12 @@ test('puzzle titles locate the solver while placements remain plain text', () =>
   expect(within(row).getByRole('cell', { name: '1 / 2' })).toHaveTextContent('1 / 2');
 });
 
-test('keeps current puzzle links usable before a solution URL exists', () => {
+test('keeps the final puzzle linked to its archived solution', () => {
   (useRawPuzzleData as jest.Mock).mockReturnValue({
-    puzzles: [{ ...puzzles[11], solution_url: '' }], loading: false, error: null,
+    puzzles: [{ ...puzzles[11], solution_url: 'https://www.janestreet.com/puzzles/shadowboxing-solution/' }], loading: false, error: null,
   });
   render(<ProfileContent data={data} name="Ada Lovelace" onClose={jest.fn()} />);
-  expect(screen.getByRole('link', { name: 'Puzzle 12' })).toHaveAttribute('href', 'https://www.janestreet.com/puzzles/current-puzzle/#correct-submissions-from:~:text=Ada%20Lovelace');
+  expect(screen.getByRole('link', { name: 'Puzzle 12' })).toHaveAttribute('href', 'https://www.janestreet.com/puzzles/shadowboxing-solution/#correct-submissions-from:~:text=Ada%20Lovelace');
 });
 
 test('placement help opens immediately on hover and Escape closes only the explanation', () => {

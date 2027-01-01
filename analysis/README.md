@@ -14,4 +14,4 @@ The frontend's article data is an export of these saved results. Check it from t
 python analysis/rising-stars/expanded/export_article.py --check
 ```
 
-These studies describe the historical archive. They do not establish an optimal rule or guarantee future participation. The production rule is implemented in [`scraper/jane/rising_stars.py`](../scraper/jane/rising_stars.py) and [`src/utils/risingStars.ts`](../src/utils/risingStars.ts).
+These studies describe the historical archive. They do not establish an optimal rule or guarantee future participation. The ranking rule is implemented in [`legacy/scraper/jane/rising_stars.py`](../legacy/scraper/jane/rising_stars.py).

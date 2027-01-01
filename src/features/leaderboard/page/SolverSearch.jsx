@@ -8,19 +8,12 @@ import { solverSearchKey } from '../../../utils/solverSearchKey';
 import { useSavedSolver } from '../hooks/useSavedSolver';
 import { Icon } from './shared';
 
-function rankingChange(value) {
-  if (value === null) return 'New this month';
-  if (value === undefined) return '';
-  if (value === 0) return 'No change since last month';
-  return `${value > 0 ? 'Up' : 'Down'} ${Math.abs(value)} since last month`;
-}
-
 export default function SolverSearch({ solvers, value, onChange, onSelect }) {
   const input = useRef(null);
   const [open, setOpen] = useState(false);
   const saved = useSavedSolver();
   const index = useMemo(() => solvers.map((entry, i) => ({
-    name: entry.name, key: solverSearchKey(entry.name), rank: i + 1, change: entry.rankChange,
+    name: entry.name, key: solverSearchKey(entry.name), rank: i + 1,
   })), [solvers]);
   const query = solverSearchKey(value.trim());
   const options = useMemo(() => {
@@ -62,7 +55,6 @@ export default function SolverSearch({ solvers, value, onChange, onSelect }) {
           {options.map(item => <ComboboxItem key={item.name} value={item.name} label={item.name}>
             <span className="solver-option-name">{item.name}</span>
             <span className="solver-option-rank">Overall #{item.rank.toLocaleString('en-US')}</span>
-            {!query && <small>{rankingChange(item.change)}</small>}
           </ComboboxItem>)}
         </ComboboxList>
       </ComboboxContent>

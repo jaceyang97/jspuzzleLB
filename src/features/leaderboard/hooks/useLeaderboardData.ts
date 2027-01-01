@@ -1,41 +1,17 @@
 import { useEffect, useState } from 'react';
 import { loadLeaderboardData } from '../services/leaderboardService';
-import { LeaderboardData } from '../types';
+import type { LeaderboardData } from '../types';
 
-interface UseLeaderboardDataResult {
-  data: LeaderboardData | null;
-  loading: boolean;
-  error: Error | null;
-}
-
-export const useLeaderboardData = (): UseLeaderboardDataResult => {
+export function useLeaderboardData() {
   const [data, setData] = useState<LeaderboardData | null>(null);
-  const [loading, setLoading] = useState(true);
   const [error, setError] = useState<Error | null>(null);
-
   useEffect(() => {
-    let cancelled = false;
-
-    loadLeaderboardData()
-      .then((result) => {
-        if (cancelled) return;
-        setData(result);
-      })
-      .catch((err) => {
-        if (cancelled) return;
-        setData(null);
-        setError(err as Error);
-      })
-      .finally(() => {
-        if (cancelled) return;
-        setLoading(false);
-      });
-
-    return () => {
-      cancelled = true;
-    };
+    let active = true;
+    loadLeaderboardData().then(
+      snapshot => { if (active) setData(snapshot); },
+      reason => { if (active) setError(reason); },
+    );
+    return () => { active = false; };
   }, []);
-
-  return { data, loading, error };
-};
-
+  return { data, error, loading: !data && !error };
+}

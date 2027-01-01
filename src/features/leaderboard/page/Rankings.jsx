@@ -17,21 +17,19 @@ export function SelectedRankingHeader({ scope }) {
   return <div className="arena-columns flow-columns" aria-hidden="true"><span>Rank</span><span>Solver</span><span>{columns[scope]}</span></div>;
 }
 
-function rankChangeLabel(value) {
-  if (value === undefined) return '';
-  return value === null ? 'Not ranked last month' : value === 0 ? 'No change since last month' : `${value > 0 ? 'Up' : 'Down'} ${Math.abs(value)} since last month`;
-}
+const laurels = ['gold', 'silver', 'bronze'];
 
-function rankChangeText(value) {
-  if (value === undefined) return '';
-  return value === null ? 'New' : value === 0 ? '–' : value > 0 ? `+${value}` : `−${Math.abs(value)}`;
-}
-
-function RankChange({ value }) {
-  if (value === undefined) return <span className="flow-rank-change" aria-hidden="true" />;
-  const label = rankChangeLabel(value);
-  const direction = value === null ? 'new' : value === 0 ? 'same' : value > 0 ? 'up' : 'down';
-  return <span className="flow-rank-change" data-direction={direction} aria-label={label} title={label}>{rankChangeText(value)}</span>;
+function WreathedRank({ rank }) {
+  // The wider half-garlands keep the flowers round even for five-digit ranks.
+  const wreath = laurels[rank - 1] ?? `lei-${String(rank).length}`;
+  return <span className="arena-rank flow-rank">
+    <span className="flow-rank-value" data-wreath={wreath}>
+      <svg className="flow-rank-wreath" aria-hidden="true" focusable="false" fill="none" strokeLinecap="round" strokeLinejoin="round">
+        <use href={`/rank-wreaths.svg#${wreath}`} />
+      </svg>
+      <span className="flow-rank-number">{rank}</span>
+    </span>
+  </span>;
 }
 
 // Lets CSS shrink a large name until its longest word fits on one line.
@@ -41,11 +39,10 @@ function longestWordLength(name) {
 
 function RankingRow({ item, lastSeen, onSelect, index, total, fitWord }) {
   const contextId = useId();
-  const changeLabel = rankChangeLabel(item.rankChange);
   const unit = item.score === 1 ? item.unit.replace(/s$/, '') : item.unit;
-  return <li className={`arena-row${item.rank <= 3 ? ' arena-row--leading' : ''}`} data-rank={item.rank} data-row-index={index} aria-posinset={index + 1} aria-setsize={total} style={{ '--flow-rank-digits': String(item.rank).length, '--flow-change-characters': rankChangeText(item.rankChange).length, '--name-longest-word': fitWord, '--name-own-word': longestWordLength(item.name) }}>
-    <Button className="arena-row-target" onClick={() => onSelect(item.name)} aria-label={`Open profile for ${item.name}, rank ${item.rank}, ${item.score} ${unit}${changeLabel ? `, ${changeLabel}` : ''}`} aria-describedby={contextId}>
-      <span className="arena-rank flow-rank"><span className="flow-rank-value"><span className="flow-rank-number">{item.rank}</span><RankChange value={item.rankChange} /></span></span>
+  return <li className={`arena-row${item.rank <= 3 ? ' arena-row--leading' : ''}`} data-rank={item.rank} data-row-index={index} aria-posinset={index + 1} aria-setsize={total} style={{ '--name-longest-word': fitWord, '--name-own-word': longestWordLength(item.name) }}>
+    <Button className="arena-row-target" onClick={() => onSelect(item.name)} aria-label={`Open profile for ${item.name}, rank ${item.rank}, ${item.score} ${unit}`} aria-describedby={contextId}>
+      <WreathedRank rank={item.rank} />
       <span className="arena-person">{item.rank === 1 && <WinnerCrown />}<span className="arena-name">{item.name}</span><span className="arena-record-context flow-record-context" id={contextId}>{lastSeen ? `Last seen ${lastSeen}` : 'Last seen unavailable'}</span></span>
       <span className="arena-score flow-score"><strong>{item.score}</strong></span>
     </Button>

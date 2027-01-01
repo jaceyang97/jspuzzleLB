@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="#19191C" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+  <title>Red string envelope</title>
+  <g transform="rotate(-8 32 32)">
+    <path fill="#D58930" d="m14 8 38-1 2 47-4 5-37-1Z"/>
+    <path fill="#FFCB40" d="M12 6q19-1.2 38 0l-.5 50q-18 .8-38-.2Z"/>
+    <path fill="#F0A42D" stroke="none" d="m13 8 36 1v10L42 26l-20 .5L13 20Z"/>
+    <path fill="#FFE194" d="M11 6q17-.8 40-.2l-.2 10.5-7 6.2-25 .3-8-6.9Z"/>
+    <path stroke="#FFFAE1" stroke-width="1.7" d="m15 9 20-.4"/>
+    <path d="M8.3 31 8 48m8 4 11 .2" stroke-width="1.4"/>
+    <path stroke="#B32A28" stroke-width="2.05" d="M26.3 18Q26 22 31.5 29T37 40m0-22Q37 22 31.5 29T26 40"/>
+    <g fill="#EC4A40" stroke-width="1.8">
+      <circle cx="31.7" cy="18" r="5.35"/>
+      <circle cx="31.5" cy="40" r="5.35"/>
+    </g>
+    <g fill="#FFE69A" stroke="none"><circle cx="31.7" cy="18" r="1.9"/><circle cx="31.5" cy="40" r="1.9"/></g>
+  </g>
+</svg>

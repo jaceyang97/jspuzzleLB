@@ -73,7 +73,7 @@ export default function ProjectInfoCard({ id, historySlug, onOpenHistory, onBack
   if (reading) return <FeedbackHistory id={id} slug={historySlug} onBack={onBack} backRef={toggle} />;
   return <section id={id} tabIndex={id ? -1 : undefined} className="flow-card flow-about selected-sidebar-card" aria-label="About this project">
     <header className="selected-project-header">
-      <a className="selected-project-learn" href="https://x.com/jaceyang97/status/2119479003392467001" target="_blank" rel="noopener noreferrer"><span>Learn how this site is made</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M7 5h12v12M19 5 5 19" /></svg></a>
+      <h2>Feedback</h2>
       {onOpenHistory && (
         <Tooltip content="Past feedback" className="feedback-history-anchor">
           <Button ref={toggle} type="button" className="feedback-history-link" aria-label="Past feedback" onClick={onOpenHistory}>

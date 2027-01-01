@@ -20,9 +20,11 @@
 
 <p align="center"><a href="https://jspuzzle-lb.vercel.app/">Open leaderboard</a></p>
 
-## Data updates
+## Archive
 
-[GitHub Actions](https://github.com/jaceyang97/jspuzzleLB/actions/workflows/update-puzzles.yml) checks the public puzzle pages daily at **12:00 UTC / 20:00 Shanghai time**. When the lists change, it updates the data and rankings, then redeploys the site. It also rechecks recently archived puzzles for late additions.
+Jane Street [retired its leaderboard](https://www.janestreet.com/puzzles/shadowboxing-solution/) after the December 2026 puzzle. Updates here are paused indefinitely. You can still search the rankings, explore solver profiles and browse past puzzles.
+
+The site reads a [saved snapshot](public/data/) through December 2026. The [former update pipeline](legacy/) is retained for reference.
 
 ## Disclaimer
 

@@ -35,10 +35,10 @@ describe('useSolverProfile', () => {
     const now = jest.spyOn(Date, 'now').mockReturnValue(1000);
     const { result } = renderHook(() => useSolverProfile('rising-stars'));
 
-    act(() => result.current.openSolver('Danica Xiong', 'new_today'));
+    act(() => result.current.openSolver('Danica Xiong'));
     expect(new URLSearchParams(window.location.search).get('solver')).toBe('Danica Xiong');
     expect(new URLSearchParams(window.location.search).get('view')).toBe('rising-stars');
-    expect(trackEvent).toHaveBeenCalledWith('solver_profile_open', { solver: 'Danica Xiong', source: 'new_today' });
+    expect(trackEvent).toHaveBeenCalledWith('solver_profile_open', { solver: 'Danica Xiong', source: 'rising-stars' });
 
     now.mockReturnValue(6500);
     act(() => result.current.closeSolver());

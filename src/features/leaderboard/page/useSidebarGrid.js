@@ -12,10 +12,13 @@ export default function useSidebarGrid() {
         setShowStatsDialog(true);
         return;
       }
-      const primary = element.querySelector('.flow-primary');
-      const columns = element.querySelector('.flow-columns');
-      const gap = parseFloat(getComputedStyle(element).rowGap);
-      const start = primary.getBoundingClientRect().top + window.scrollY + columns.getBoundingClientRect().height + gap;
+      // Measure the desktop grid even when the previous viewport used a dialog.
+      // The stacked search toolbar is taller and would otherwise keep it stuck.
+      const style = getComputedStyle(element);
+      const start = element.getBoundingClientRect().top + window.scrollY
+        + parseFloat(style.getPropertyValue('--grid-inset'))
+        + parseFloat(style.getPropertyValue('--grid-toolbar'))
+        + parseFloat(style.rowGap);
       const height = Math.floor(window.innerHeight - start - 16);
       element.style.setProperty('--flow-rail-height', `${height}px`);
       element.dataset.railDensity = height < 660 ? 'compact' : 'regular';

@@ -8,7 +8,7 @@ export default function TotalSolversCard({ data, id }) {
     <h2>Total solvers</h2>
     <div className="chart-container mini growth-chart-tabs">
       <ErrorBoundary fallback={<p className="flow-data-note" role="status">Solver history couldn’t load. Reload to try again.</p>}>
-        <Suspense fallback={<p role="status">Loading solver history…</p>}><GrowthChart data={data.solversGrowth} endpoint /></Suspense>
+        <Suspense fallback={<p role="status">Loading solver history…</p>}><GrowthChart data={data.solversGrowth} /></Suspense>
       </ErrorBoundary>
     </div>
   </section>;

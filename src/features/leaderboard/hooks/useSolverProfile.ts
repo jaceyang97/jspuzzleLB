@@ -8,8 +8,8 @@ export function useSolverProfile(source: string) {
   const [selectedSolver, setSelectedSolver] = useState<string | null>(solverFromUrl);
   const opened = useRef<{ name: string; at: number } | null>(null);
 
-  const openSolver = useCallback((name: string, origin = source) => {
-    trackEvent('solver_profile_open', { solver: name, source: origin });
+  const openSolver = useCallback((name: string) => {
+    trackEvent('solver_profile_open', { solver: name, source });
     opened.current = { name, at: Date.now() };
     setSelectedSolver(name);
   }, [source]);

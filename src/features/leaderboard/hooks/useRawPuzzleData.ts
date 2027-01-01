@@ -1,65 +1,31 @@
 import { useEffect, useState } from 'react';
-import { Puzzle } from '../types';
+import type { Puzzle } from '../types';
 
-interface UseRawPuzzleDataResult {
-  puzzles: Puzzle[] | null;
-  loading: boolean;
-  error: Error | null;
+let history: Promise<Puzzle[]> | undefined;
+
+// The archive never changes. Share a single request across profiles, retrying
+// only when the previous request failed.
+function loadPuzzleHistory() {
+  history ??= fetch('/data/data.json').then(response => {
+    if (!response.ok) throw new Error(`Failed to load puzzle history: ${response.status}`);
+    return response.json() as Promise<Puzzle[]>;
+  }).catch(error => {
+    history = undefined;
+    throw error;
+  });
+  return history;
 }
 
-let cache: Puzzle[] | null = null;
-let inflight: Promise<Puzzle[]> | null = null;
-
-/**
- * Lazily load the raw /data/data.json puzzles list when `enabled` is true.
- * Module-level cache + in-flight dedup so multiple consumers share one fetch.
- */
-export const useRawPuzzleData = (enabled: boolean): UseRawPuzzleDataResult => {
-  const [puzzles, setPuzzles] = useState<Puzzle[] | null>(cache);
-  const [loading, setLoading] = useState(!cache && enabled);
+export function useRawPuzzleData() {
+  const [puzzles, setPuzzles] = useState<Puzzle[] | null>(null);
   const [error, setError] = useState<Error | null>(null);
-
   useEffect(() => {
-    if (!enabled || cache) {
-      if (cache) setPuzzles(cache);
-      return;
-    }
-
-    let cancelled = false;
-    setLoading(true);
-
-    if (!inflight) {
-      inflight = fetch('/data/data.json')
-        .then((r) => {
-          if (!r.ok) throw new Error(`Failed to load /data/data.json: ${r.status}`);
-          return r.json() as Promise<Puzzle[]>;
-        })
-        .then((data) => {
-          cache = data;
-          return data;
-        })
-        .finally(() => {
-          inflight = null;
-        });
-    }
-
-    inflight
-      .then((data) => {
-        if (cancelled) return;
-        setPuzzles(data);
-      })
-      .catch((err) => {
-        if (cancelled) return;
-        setError(err as Error);
-      })
-      .finally(() => {
-        if (!cancelled) setLoading(false);
-      });
-
-    return () => {
-      cancelled = true;
-    };
-  }, [enabled]);
-
-  return { puzzles, loading, error };
-};
+    let active = true;
+    loadPuzzleHistory().then(
+      data => { if (active) setPuzzles(data); },
+      reason => { if (active) setError(reason); },
+    );
+    return () => { active = false; };
+  }, []);
+  return { puzzles, error, loading: !puzzles && !error };
+}

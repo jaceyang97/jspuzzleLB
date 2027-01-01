@@ -21,20 +21,7 @@ html:has(.central-flow):has([aria-modal="true"]:not([hidden])) { overflow: hidde
 .central-flow .flow-card h2, .central-flow .flow-card .chart-container.mini h3 { font-size: 14px; font-weight: 650; letter-spacing: -.02em; line-height: 1.4; }
 .central-flow .flow-community h2 { margin-bottom: 18px; }
 .central-flow .flow-community > h3 { font-size: 12px; font-weight: 500; color: var(--text-secondary); margin: 0 0 12px; }
-.central-flow .flow-community .stats-cards { display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px; }
-.central-flow .flow-community .stats-card { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
-.central-flow .flow-community .stat-value { font-size: 24px; }
-.central-flow .flow-community .stats-card h3 { font-size: 12px; }
-.central-flow .flow-community .distribution-key { gap: 9px; margin-top: 14px; }
-.central-flow .flow-community .distribution-key-range { font-size: 12px; }
-.central-flow .flow-trends .trend-header { min-height: 40px; margin-bottom: 12px; flex-wrap: wrap; gap: 6px; }
-.central-flow .flow-trends .trend-view-select { min-height: 40px; max-width: 100%; font-size: 13px; padding-inline: 6px; }
-.central-flow .flow-trends .trend-summary { min-height: 54px; margin-bottom: 12px; }
-.central-flow .flow-trends .trend-summary-value strong { font-size: 26px; }
-.central-flow .flow-trends .trend-summary-context { font-size: 12px; }
 .central-flow .flow-trends .chart-canvas { height: 170px; min-height: 170px; }
-.central-flow .flow-trends .trend-caption { font-size: 12px; line-height: 1.5; margin-top: 10px; flex-wrap: wrap; }
-.central-flow .flow-trends .trend-caption button { min-height: 40px; font-size: 12px; }
 .central-flow .flow-puzzles { display: flex; flex-direction: column; }
 .flow-puzzles > header { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 12px; }
 .central-flow .flow-puzzles .central-puzzle-viewport { height: clamp(240px, 36dvh, 400px); flex: none; min-height: 0; }
@@ -43,13 +30,6 @@ html:has(.central-flow):has([aria-modal="true"]:not([hidden])) { overflow: hidde
 .central-flow .flow-puzzles .central-puzzle-viewport::-webkit-scrollbar-button { display: none; }
 .central-flow .flow-puzzles .central-puzzle-viewport[data-scrolling] { scrollbar-color: var(--scrollbar-thumb) transparent; }
 .central-flow .flow-puzzles .central-puzzle-viewport[data-scrolling]::-webkit-scrollbar-thumb { background-color: var(--scrollbar-thumb); }
-.central-flow .flow-puzzles .puzzle-table { border-collapse: separate; border-spacing: 0; }
-.central-flow .flow-puzzles .puzzle-table th, .central-flow .flow-puzzles .puzzle-table td { height: 42px; padding: 4px 0; font-size: 12px; }
-.central-flow .flow-puzzles .puzzle-table th { position: sticky; top: 0; z-index: 1; height: 30px; background: var(--flow-panel); font-size: 12px; }
-.central-flow .flow-puzzles .puzzle-table th:nth-child(2) { width: 63px !important; }
-.central-flow .flow-puzzles .puzzle-table th:nth-child(3) { width: 47px !important; }
-.central-flow .flow-puzzles .puzzle-table td:nth-child(2) { font-size: 12px; padding-inline-start: 8px; }
-.central-flow .flow-puzzles .puzzle-link-table { min-height: 40px; display: inline-block; align-content: center; font-size: 12px; line-height: 1.4; }
 .flow-data-note { font-size: 12px; color: var(--text-tertiary); line-height: 1.5; }
 .flow-back-top { position: fixed; right: calc(22px + env(safe-area-inset-right)); bottom: calc(22px + env(safe-area-inset-bottom)); z-index: var(--z-floating); display: grid; place-items: center; width: 42px; height: 42px; padding: 0; border: 0; border-radius: 50%; background: var(--flow-panel); color: var(--text-tertiary); box-shadow: var(--flow-elevation); opacity: 0; transform: translateY(6px); pointer-events: none; transition: opacity 150ms ease-out, transform 150ms ease-out; }
 .flow-back-top[data-visible] { opacity: 1; transform: none; pointer-events: auto; }
@@ -117,9 +97,6 @@ html:has(.central-flow):has([aria-modal="true"]:not([hidden])) { overflow: hidde
 @media (max-height: 800px) {
   .central-flow .flow-rail > .flow-card { padding: 16px; }
   .central-flow .flow-trends .chart-canvas { height: 140px; min-height: 140px; }
-  .central-flow .flow-trends .trend-summary { min-height: 44px; margin-bottom: 8px; }
-  .central-flow .flow-community .stats-cards { margin-bottom: 16px; }
-  .central-flow .flow-community .distribution-key { gap: 6px; }
 }
 @media (max-width: 1400px) {
   .central-flow .arena-page { padding-inline: 24px; }
@@ -133,8 +110,6 @@ html:has(.central-flow):has([aria-modal="true"]:not([hidden])) { overflow: hidde
   .flow-rail { display: none; }
   .flow-scope { grid-column: 1 / -1; justify-content: center; }
   .flow-stats-button { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 44px; padding: 8px 16px; border: 1px solid var(--border-primary); background: transparent; color: var(--text-primary); font-size: 14px; }
-  .central-flow .flow-trends .trend-view-select { min-height: 44px; font-size: 16px; }
-  .central-flow .flow-puzzles .puzzle-link-table { min-height: 44px; }
 }
 @media (max-width: 600px) {
   .central-flow .arena-page { padding-inline: 14px; }

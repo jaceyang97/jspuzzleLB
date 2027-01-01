@@ -66,71 +66,15 @@
 .ladder-insights { scroll-margin-top: 24px; min-width: 0; }
 .ladder-insight { min-width: 0; }
 .ladder .ladder-insight h2, .ladder .ladder-insight .chart-container.mini h3 { font-size: 14px; font-weight: 600; letter-spacing: -.015em; line-height: 1.4; color: var(--text-primary); text-align: start; margin: 0; width: auto; }
-.ladder .ladder-insight .stats-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 0 0 24px; padding: 0; background: transparent; border: 0; }
-.ladder .ladder-insight .stats-card { background: transparent; border: 0; box-shadow: none; padding: 0; display: block; flex: none; min-width: 0; text-align: start; border-radius: 0; }
-.ladder .ladder-insight .stats-card h3 { font-size: 12px; font-weight: 400; color: var(--text-tertiary); line-height: 1.4; margin: 0 0 6px; }
-.ladder .ladder-insight .stat-value { font-size: 25px; line-height: 1.2; letter-spacing: -.035em; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--text-primary); }
-.ladder .ladder-insight .solver-distribution { background: transparent; padding: 0; border-radius: 0; box-shadow: none; margin: 0; }
-.ladder .ladder-insight .distribution-chart { margin-bottom: 0; }
-.ladder .ladder-insight .distribution-bar { height: 13px; border-radius: 3px; margin: 0; box-shadow: none; }
-.ladder-insight .distribution-bar .bar-segment { min-width: 0; }
-.ladder-insight .distribution-bar .segment-label { display: none; }
-.ladder-insight .bar-segment.one-puzzle { background: var(--text-muted); }
-.ladder-insight .bar-segment.two-nine { background: var(--text-secondary); }
-.ladder-insight .bar-segment.ten-plus { background: var(--accent-primary); }
-.ladder-insight .distribution-key { display: grid; gap: 11px; list-style: none; padding: 0; margin: 16px 0 0; }
-.ladder-insight .distribution-key-item { display: grid; grid-template-columns: 8px minmax(0, 1fr) auto; align-items: center; gap: 7px; }
-.ladder-insight .distribution-key-item .legend-color { width: 7px; height: 7px; border-radius: 2px; margin: 0; }
-.ladder-insight .legend-color.one-puzzle { background: var(--text-muted); }
-.ladder-insight .legend-color.two-nine { background: var(--text-secondary); }
-.ladder-insight .legend-color.ten-plus { background: var(--accent-primary); }
-.ladder-insight .distribution-key-label { font-size: 12px; line-height: 1.5; color: var(--text-secondary); font-weight: 400; }
-.ladder-insight .distribution-key-range { display: inline; margin-inline-start: 3px; font-size: 12px; color: var(--text-tertiary); }
-.ladder-insight .distribution-key-count { font-size: 12px; font-weight: 500; color: var(--text-primary); font-variant-numeric: tabular-nums; }
 .ladder .ladder-insight .chart-container.mini { height: auto; min-height: 0; max-height: none; padding: 0; border-radius: 0; background: transparent; box-shadow: none; border: 0; display: block; overflow: visible; margin: 0; }
-.ladder-insights .growth-chart-tabs .trend-header { min-height: 44px; margin-bottom: 16px; align-items: center; flex-wrap: wrap; gap: 8px; }
-.ladder-insights .growth-chart-tabs .trend-title { gap: 5px; }
-.ladder-insights .growth-chart-tabs .trend-view-select { font-size: 14px; min-height: 44px; max-width: 100%; padding: 7px 4px 7px 8px; border-radius: 5px; background: var(--bg-secondary); }
-.ladder-insights .growth-tab-panel, .ladder-insights .growth-chart-body { display: block; min-height: 0; height: auto; flex: none; }
+.ladder-insights .growth-chart-body { display: block; min-height: 0; height: auto; flex: none; }
 .ladder-insights .growth-chart-tabs .chart-canvas { display: block; height: 170px; min-height: 170px; width: 100%; flex: none; }
-.ladder-insights .growth-chart-tabs .trend-summary { display: block; min-height: 64px; margin-bottom: 14px; }
-.ladder-insights .growth-chart-tabs .trend-summary-value strong { font-size: 27px; font-weight: 500; }
-.ladder-insights .growth-chart-tabs .trend-summary-value span { font-size: 12px; }
-.ladder-insights .growth-chart-tabs .trend-summary-context { font-size: 12px; margin-top: 5px; }
-.ladder-insights .growth-chart-tabs .trend-caption { font-size: 12px; line-height: 1.5; margin-top: 12px; flex-wrap: wrap; }
-.ladder-insights .growth-chart-tabs .trend-caption button { font-size: 12px; min-height: 44px; }
 .ladder-insights .growth-chart-tabs .chart-loading { min-height: 230px; font-size: 13px; }
 .ladder-insights .recharts-cartesian-axis-tick-value { font-size: 12px; }
-.ladder-insight .puzzle-panel-header { display: flex; align-items: center; gap: 5px; min-height: 44px; margin-bottom: 8px; }
-.ladder .ladder-insight .puzzle-table-container { overflow: visible; max-height: none; height: auto; flex: none; }
-.ladder .ladder-insight .puzzle-table { width: 100%; table-layout: fixed; border-collapse: collapse; }
-.ladder .ladder-insight .puzzle-table th, .ladder .ladder-insight .puzzle-table td { border-bottom: 1px solid var(--border-secondary) !important; padding: 10px 0; height: 46px; font-size: 12px; background: transparent; }
-.ladder .ladder-insight .puzzle-table th { font-size: 12px; font-weight: 400; color: var(--text-tertiary); text-align: start; text-transform: uppercase; letter-spacing: .04em; }
-.ladder .ladder-insight .puzzle-table th:first-child { width: calc(100% - 108px) !important; }
-.ladder .ladder-insight .puzzle-table th:nth-child(2) { width: 62px !important; }
-.ladder .ladder-insight .puzzle-table th:nth-child(3) { width: 46px !important; text-align: end; }
-.ladder .ladder-insight .puzzle-table td:nth-child(2) { color: var(--text-tertiary); font-size: 12px; padding-inline-start: 8px; }
-.ladder .ladder-insight .puzzle-table td:last-child { color: var(--text-secondary); text-align: end; font-variant-numeric: tabular-nums; }
-.ladder .ladder-insight .puzzle-table tr { background: transparent; }
-.ladder .ladder-insight .puzzle-link-table { display: inline-block; color: var(--text-secondary); font-weight: 500; font-size: 12px; line-height: 1.5; white-space: normal; overflow-wrap: anywhere; padding: 2px 0; max-width: 100%; }
 @media (max-width: 680px) {
   .ladder { --ladder-name-size: 18px; }
   .ladder .ladder-insight .chart-container.mini h3, .ladder .ladder-insight h2 { font-size: 16px; }
-  .ladder .ladder-insight .stats-card h3 { font-size: 12px; }
-  .ladder .ladder-insight .stat-value { font-size: 29px; }
-  .ladder-insights .growth-chart-tabs .trend-view-select { font-size: 16px; min-height: 44px; padding-inline: 8px; }
-  .ladder-insights .growth-chart-tabs .trend-header { margin-bottom: 14px; flex-wrap: nowrap; }
   .ladder-insights .growth-chart-tabs .chart-canvas { height: 190px; min-height: 190px; }
-  .ladder-insight .distribution-key { gap: 14px; }
-  .ladder-insight .distribution-key-label, .ladder-insight .distribution-key-count { font-size: 13px; }
-  .ladder-insight .distribution-key-range { font-size: 12px; }
-  .ladder .ladder-insight .puzzle-table th:first-child { width: auto !important; }
-  .ladder .ladder-insight .puzzle-table th:nth-child(2) { width: 76px !important; }
-  .ladder .ladder-insight .puzzle-table th:nth-child(3) { width: 52px !important; }
-  .ladder .ladder-insight .puzzle-table th { font-size: 12px; }
-  .ladder .ladder-insight .puzzle-table td { padding-block: 12px; font-size: 13px; }
-  .ladder .ladder-insight .puzzle-table td:nth-child(2) { font-size: 12px; }
-  .ladder .ladder-insight .puzzle-link-table { font-size: 13px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .ladder * { scroll-behavior: auto !important; }
@@ -247,8 +191,6 @@
 @media (prefers-reduced-motion: reduce) {
   .arena *, .puzzle-intro-tooltip { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
-
-
 
 .central-puzzle-viewport { flex: 1; min-height: 0; overflow-y: auto; scrollbar-gutter: stable; overscroll-behavior-y: contain; overflow-anchor: none; }
  .central-puzzle-viewport:focus-visible { outline-offset: -2px; }

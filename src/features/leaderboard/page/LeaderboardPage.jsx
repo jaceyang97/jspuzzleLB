@@ -7,7 +7,6 @@ import { EmptyState, Icon, scopes, useRankings } from './shared';
 import SolverSearch from './SolverSearch';
 import { CommunityCard, TotalSolversCard, NewReturningCard, PuzzlesCard } from './Insights';
 import ProjectInfoCard, { useFeedbackForm } from './ProjectInfoCard';
-import useRankedPuzzles from './useRankedPuzzles';
 import usePageWindow from './usePageWindow';
 import useSidebarGrid from './useSidebarGrid';
 import { useFeedbackHistory } from './FeedbackHistory';
@@ -57,9 +56,8 @@ function PageStandings({ data, scope, search, setSearch, filtered, onSelect, onB
 }
 
 export default function LeaderboardPage(props) {
-  const { data, scope, setScope, search, setSearch, onSelect, Header = LeaderboardHeader } = props;
+  const { data, scope, setScope, search, setSearch, onSelect, theme, toggleTheme } = props;
   const { filtered } = useRankings(data, scope, search);
-  const { puzzles, loading, error, rankedPuzzles, totalMonths } = useRankedPuzzles(data);
   const primary = useRef(null);
   const tools = useRef(null);
   const { layout, showStatsDialog } = useSidebarGrid();
@@ -93,15 +91,12 @@ export default function LeaderboardPage(props) {
   };
   const changeSearch = (value) => { resetResults(); setSearch(value); };
   const changeScope = (value) => { if (value) { resetResults(); setScope(value); } };
-  const onCommunity = (event) => {
-    if (showStatsDialog) { event.preventDefault(); changeStats(true); }
-  };
   return <Dialog open={statsOpen} onOpenChange={changeStats} onOpenChangeComplete={focusHistory}><div className="lab ladder arena arena--monument central-flow">
     <a href="#main-rankings" className="lab-skip">Skip to rankings</a>
-    <div className="arena-page"><Header {...props} onSelect={(name) => onSelect(name, 'new_today')} onCommunity={onCommunity} />
+    <div className="arena-page"><LeaderboardHeader data={data} theme={theme} toggleTheme={toggleTheme} />
       <Tabs value={scope} onValueChange={changeScope} aria-label="Rankings" className="flow-layout" ref={layout}>
         <div className="flow-tools-row" ref={tools}><div className="flow-scope"><SelectedRankingTabs /></div><SolverSearch solvers={data.topSolvers} value={search} onChange={changeSearch} onSelect={onSelect} /><DialogTrigger className="flow-stats-button">Stats</DialogTrigger></div>
-        <aside className="flow-rail flow-rail--left ladder-insights" aria-label="Solver trends and categories"><TotalSolversCard data={data} /><NewReturningCard puzzles={puzzles} loading={loading} /><CommunityCard data={data} /></aside>
+        <aside className="flow-rail flow-rail--left ladder-insights" aria-label="Solver trends and categories"><TotalSolversCard data={data} /><NewReturningCard data={data.monthlyBreakdown} /><CommunityCard data={data} /></aside>
         <main className="flow-primary" id="main-rankings" data-ranking={scope} ref={primary} tabIndex={-1}>
           <p className="lab-visually-hidden" role="status" aria-live="polite" aria-atomic="true">{search.trim() ? `${filtered.length.toLocaleString('en-US')} ${filtered.length === 1 ? 'match' : 'matches'} for ${search.trim()}` : ''}</p>
           <div className="flow-toolbar"><SelectedRankingHeader scope={scope} /></div>
@@ -113,7 +108,7 @@ export default function LeaderboardPage(props) {
           </TabsPanel>)}
         </main>
         <aside className="flow-rail flow-rail--right ladder-insights" aria-label="Puzzle rankings">
-          <PuzzlesCard rows={rankedPuzzles} error={error} totalPuzzles={data.totalPuzzles} totalMonths={totalMonths} />
+          <PuzzlesCard rows={data.mostSolvedPuzzles} totalPuzzles={data.totalPuzzles} totalMonths={data.totalMonths} />
           <ProjectInfoCard historySlug={historySlug} onOpenHistory={openHistory} onBack={closeHistory} feedback={feedback} />
         </aside>
       </Tabs>
@@ -135,9 +130,9 @@ export default function LeaderboardPage(props) {
       </header>
       {statsVisited && <div className="flow-dialog-panels ladder-insights">
         <TotalSolversCard data={data} id="stats-trends" />
-        <NewReturningCard puzzles={puzzles} loading={loading} />
+        <NewReturningCard data={data.monthlyBreakdown} />
         <CommunityCard data={data} id="stats-community" />
-        <PuzzlesCard id="stats-puzzles" rows={rankedPuzzles} error={error} totalPuzzles={data.totalPuzzles} totalMonths={totalMonths} />
+        <PuzzlesCard id="stats-puzzles" rows={data.mostSolvedPuzzles} totalPuzzles={data.totalPuzzles} totalMonths={data.totalMonths} />
         <ProjectInfoCard id="stats-feedback" historySlug={historySlug} onOpenHistory={openHistory} onBack={closeHistory} feedback={feedback} />
       </div>}
     </DialogContent>

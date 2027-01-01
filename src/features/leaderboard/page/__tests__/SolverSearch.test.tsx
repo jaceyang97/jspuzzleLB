@@ -4,11 +4,23 @@ import '@testing-library/jest-dom';
 import { createAgent } from '@ui-sdk/react/agent';
 import SolverSearch from '../SolverSearch';
 import { useRankings } from '../shared';
+import { saveSolver } from '../../hooks/useSavedSolver';
 
 const solvers = [
   'María Élodie', 'Élodie Rose', 'Elodie A', 'Elodie B', 'Elodie C', 'Elodie D',
   'E\u0301lodie', 'Elodie',
 ].map((name, index) => ({ name, puzzlesSolved: 20 - index }));
+
+test('saved profile suggestions show the final rank without monthly movement', async () => {
+  saveSolver('Ada');
+  try {
+    render(<SolverSearch solvers={[{ name: 'Ada', rankChange: 2 }]} value="" onChange={jest.fn()} onSelect={jest.fn()} />);
+    act(() => screen.getByRole('combobox').focus());
+    expect((await screen.findByRole('option')).textContent).toBe('AdaOverall #1');
+  } finally {
+    act(() => { saveSolver(null); });
+  }
+});
 
 test('normalizes search without losing original names or published ranks in the selected ranking', () => {
   const data = {

@@ -10,4 +10,5 @@
 @media (prefers-reduced-motion: reduce) {
   :root[data-magicui-theme-vt]::view-transition-group(root), :root[data-magicui-theme-vt]::view-transition-old(root), :root[data-magicui-theme-vt]::view-transition-new(root) { animation: none; }
 }
-.theme-switching *, .theme-switching *::before, .theme-switching *::after, .theme-switching *::backdrop { transition: none !important; animation: none !important; }
+/* Don't restart falling paper when the fallback theme switch clears its marker. */
+.theme-switching :not([data-archive-confetti] *), .theme-switching *::before, .theme-switching *::after, .theme-switching *::backdrop { transition: none !important; animation: none !important; }

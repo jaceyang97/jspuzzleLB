@@ -26,21 +26,37 @@ test('keeps tied Rising stars ranks after filtering and opens the selected profi
   const { rerender } = render(<Results search="" />);
   expect(screen.getByRole('button', { name: 'Open profile for Morgan, rank 2, 75% solve rate' })).toBeVisible();
   expect(screen.getByRole('button', { name: 'Open profile for Zoe, rank 2, 75% solve rate' })).toBeVisible();
+  expect(document.querySelectorAll('[data-wreath="silver"]')).toHaveLength(2);
   rerender(<Results search="  MORGAN " />);
   expect(screen.getAllByRole('listitem')).toHaveLength(1);
+  expect(screen.getByRole('listitem').querySelector('use')).toHaveAttribute('href', '/rank-wreaths.svg#silver');
   fireEvent.click(screen.getByRole('button', { name: 'Open profile for Morgan, rank 2, 75% solve rate' }));
   expect(onSelect).toHaveBeenCalledWith('Morgan');
   expect(screen.queryByText('Lin')).not.toBeInTheDocument();
 });
 
-test('exposes rank movement and singular puzzle counts in the active row layout', () => {
+test('uses laurels for the podium and fits the open garland to the published rank', () => {
+  const rows = [1, 2, 3, 4, 10, 100, 1000, 20143].map(rank => ({
+    name: `Solver ${rank}`, rank, score: 1, unit: 'puzzles',
+  }));
+  render(<SelectedRankedRows data={data} scope="top" rows={rows} onSelect={jest.fn()} start={1} total={20143} />);
+  const wreaths = screen.getAllByRole('listitem').map(row => {
+    const art = row.querySelector('.flow-rank-wreath');
+    expect(art).toHaveAttribute('aria-hidden', 'true');
+    return art?.querySelector('use')?.getAttribute('href');
+  });
+  expect(wreaths).toEqual(['gold', 'silver', 'bronze', 'lei-1', 'lei-2', 'lei-3', 'lei-4', 'lei-5'].map(id => `/rank-wreaths.svg#${id}`));
+  expect(screen.getByRole('button', { name: 'Open profile for Solver 4, rank 4, 1 puzzle' })).toBeVisible();
+});
+
+test('shows archived ranks and scores without old monthly changes', () => {
   const rows = [
     { name: 'Ada', rank: 1, score: 1, unit: 'puzzles', rankChange: null },
     { name: 'Morgan', rank: 2, score: 4, unit: 'puzzles', rankChange: -2 },
   ];
   render(<SelectedRankedRows rows={rows} data={data} scope="top" onSelect={jest.fn()} start={1} total={2} />);
-  expect(screen.getByRole('button', { name: 'Open profile for Ada, rank 1, 1 puzzle, Not ranked last month' })).toBeVisible();
-  expect(screen.getByLabelText('Down 2 since last month')).toHaveTextContent('−2');
+  expect(screen.getByRole('button', { name: 'Open profile for Ada, rank 1, 1 puzzle' })).toBeVisible();
+  expect(screen.getByRole('button', { name: 'Open profile for Morgan, rank 2, 4 puzzles' })).not.toHaveTextContent('−2');
   expect(screen.getByRole('button', { name: /Open profile for Morgan/ })).toHaveAccessibleDescription('Last seen Sep 2026');
 });
 

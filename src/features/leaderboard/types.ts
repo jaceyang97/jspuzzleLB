@@ -3,20 +3,6 @@ export interface Puzzle {
   name: string;
   solution_url: string;
   solvers: string[];
-  puzzle_id?: string | number;
-  id?: string | number;
-  puzzle_url?: string;
-  url?: string;
-  solver_timestamps?: Record<string, string>;
-}
-
-export interface SolverStats {
-  name: string;
-  puzzlesSolved: number;
-  firstAppearance: string;
-  lastSolve: string;
-  monthlyActivity: Record<string, boolean>;
-  streaks: { length: number; start: string; end: string }[];
 }
 
 export interface SolverDistribution {
@@ -36,6 +22,7 @@ export interface RisingStar {
 
 export interface LeaderboardData {
   totalPuzzles: number;
+  totalMonths: number;
   uniqueSolvers: number;
   solverDistribution?: SolverDistribution;
   topSolvers: Array<{
@@ -43,8 +30,6 @@ export interface LeaderboardData {
     puzzlesSolved: number;
     firstAppearance: string;
     lastSolve: string;
-    /** Rank movement vs. last month: positive = up, null = new this month. */
-    rankChange?: number | null;
   }>;
   longestStreaks: Array<{
     name: string;
@@ -54,15 +39,8 @@ export interface LeaderboardData {
   }>;
   risingStars: RisingStar[];
   risingStarsAsOf?: string | null;
-  monthlyParticipation: { month: string; solvers: number }[];
+  monthlyBreakdown: { month: string; newSolvers: number; returningSolvers: number }[];
   solversGrowth: { month: string; totalSolvers: number }[];
   mostSolvedPuzzles: { id: string; name: string; solvers: number; solution_url: string }[];
-  currentPuzzleProgress?: {
-    puzzleName: string;
-    puzzleDate: string;
-    solverCount: number;
-    timeline: Array<{ solver: string; timestamp: string }>;
-  };
   generatedAt?: string;
 }
-
